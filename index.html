@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sreejith &amp; Nilla — A Tamil Wedding in 3D</title>
+<meta name="description" content="A static 3D Tamil wedding invitation for Sreejith & Nilla — 14 January 2032, 07:30–09:00, Chennai. A showcase build.">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#opening">Skip to the invitation</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="sky-fallback" aria-hidden="true"></div>
+
+<header class="topbar">
+  <p class="topbar-names">Sreejith <span aria-hidden="true">&amp;</span> Nilla</p>
+  <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
+</header>
+
+<nav class="chapter-nav" aria-label="Chapters">
+  <a href="#opening">Opening</a>
+  <a href="#gopuram">Gopuram</a>
+  <a href="#threshold">Threshold</a>
+  <a href="#hall">Hall</a>
+  <a href="#story">Story</a>
+  <a href="#muhurtham">Muhurtham</a>
+  <a href="#celebrations">Celebrations</a>
+  <a href="#venue">Venue</a>
+  <a href="#feast">Feast</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#blessings">Blessings</a>
+  <a href="#finale">Lamps</a>
+</nav>
+
+<main>
+  <!-- 1. Lantern opening -->
+  <section id="opening" class="chapter" aria-labelledby="opening-title">
+    <div class="card hero">
+      <p class="eyebrow">A Tamil wedding invitation &middot; Vanakkam, welcome</p>
+      <h1 id="opening-title">Sreejith <span class="amp">&amp;</span> Nilla</h1>
+      <p class="date">14 January 2032 &middot; 07:30&ndash;09:00 Asia/Kolkata</p>
+      <p class="city">Chennai, Tamil Nadu</p>
+      <p>Two families, one temple walk. Scroll down and travel with us &mdash; from sky lanterns at dawn, through the gopuram and pillared hall, to a thousand lamps at night.</p>
+      <figure>
+        <img src="screenshots/lantern-opening.png" alt="Paper lanterns lift through clouds above the invitation title." loading="eager">
+      </figure>
+      <p><a class="button" href="#gopuram">Begin the journey &darr;</a></p>
+      <p class="note">Showcase build: a static demo site. No server, no account, no booking is made here.</p>
+    </div>
+  </section>
+
+  <!-- 2. Gopuram arrival -->
+  <section id="gopuram" class="chapter" aria-labelledby="gopuram-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 2 &middot; Arrival</p>
+      <h2 id="gopuram-title">The Gopuram</h2>
+      <p>We descend from the clouds towards the painted tower. The gopuram rises in tiers above the temple walls, framed by palms &mdash; the first sight of the wedding morning.</p>
+      <figure>
+        <img src="screenshots/gopuram.png" alt="The couple's names above a painted gopuram framed by palms." loading="lazy">
+        <figcaption>The painted gopuram at dawn.</figcaption>
+      </figure>
+      <p class="tamil">வணக்கம் &mdash; Vanakkam. You are warmly invited.</p>
+    </div>
+  </section>
+
+  <!-- 3. Threshold -->
+  <section id="threshold" class="chapter" aria-labelledby="threshold-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 3 &middot; The Threshold</p>
+      <h2 id="threshold-title">The Threshold &amp; the Kolam</h2>
+      <p>Before the heavy wooden doors, a white rice-flour kolam is drawn on stone. Scroll, or tap the kolam, to reveal it stroke by stroke.</p>
+      <div class="kolam-wrap">
+        <svg id="kolam-svg" viewBox="0 0 200 200" role="img" aria-label="Kolam pattern, revealed as you scroll or tap">
+          <g fill="none" stroke="#fff8e1" stroke-width="2.5" stroke-linecap="round">
+            <circle class="kolam-path" cx="100" cy="100" r="18"/>
+            <circle class="kolam-path" cx="100" cy="100" r="38"/>
+            <circle class="kolam-path" cx="100" cy="100" r="58"/>
+            <path class="kolam-path" d="M100 20 C120 55 120 75 100 82 C80 75 80 55 100 20 Z"/>
+            <path class="kolam-path" d="M100 180 C120 145 120 125 100 118 C80 125 80 145 100 180 Z"/>
+            <path class="kolam-path" d="M20 100 C55 80 75 80 82 100 C75 120 55 120 20 100 Z"/>
+            <path class="kolam-path" d="M180 100 C145 80 125 80 118 100 C125 120 145 120 180 100 Z"/>
+            <path class="kolam-path" d="M42 42 L78 78 M158 42 L122 78 M42 158 L78 122 M158 158 L122 122"/>
+            <circle class="kolam-path" cx="100" cy="100" r="78" stroke-dasharray="4 6"/>
+          </g>
+          <circle cx="100" cy="100" r="6" fill="#ffb300"/>
+        </svg>
+        <p id="kolam-progress" aria-live="polite">Kolam revealed: 0%</p>
+        <button id="kolam-tap" class="button" type="button">Trace the kolam</button>
+      </div>
+      <figure>
+        <img src="screenshots/threshold.png" alt="A white kolam drawn on stone at the temple entrance." loading="lazy">
+      </figure>
+      <p>Ring a bell as you enter. Sound only plays if you turn sound on, above.</p>
+      <div class="bell-row">
+        <button class="button bell-btn" type="button" data-note="523">Ring the left bell</button>
+        <button class="button bell-btn" type="button" data-note="659">Ring the right bell</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Pillar Hall -->
+  <section id="hall" class="chapter" aria-labelledby="hall-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 4 &middot; The Pillar Hall</p>
+      <h2 id="hall-title">The Pillar Hall</h2>
+      <p>A long granite mandapam: carved piers, relief panels, slanting light and shallow lamp pools. At its end, the palm-leaf invitation opens.</p>
+      <figure>
+        <img src="screenshots/pillar-hall.png" alt="Carved columns and slanting light inside the pillared hall." loading="lazy">
+        <figcaption>The pillared hall in daylight.</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/palm-leaf-invitation.png" alt="A lit palm-leaf invitation at the end of the hall." loading="lazy">
+        <figcaption>Olai chuvadi &mdash; the palm-leaf invitation.</figcaption>
+      </figure>
+      <h3>Family scrolls</h3>
+      <p class="note">Placeholder: family names have not been supplied yet, so the scrolls below use generic wording. Real family lines will replace them.</p>
+      <div class="scroll-row">
+        <article class="scroll-card">
+          <h4>Sreejith&rsquo;s family</h4>
+          <p class="scroll-text" hidden>With the blessings of Sreejith&rsquo;s family &mdash; <em>[family names: placeholder]</em></p>
+          <button class="button unfurl-btn" type="button" aria-expanded="false">Unfurl this scroll</button>
+        </article>
+        <article class="scroll-card">
+          <h4>Nilla&rsquo;s family</h4>
+          <p class="scroll-text" hidden>With the blessings of Nilla&rsquo;s family &mdash; <em>[family names: placeholder]</em></p>
+          <button class="button unfurl-btn" type="button" aria-expanded="false">Unfurl this scroll</button>
+        </article>
+      </div>
+      <figure>
+        <img src="screenshots/family-scrolls.png" alt="Two maroon family scrolls unfurled beside the hall shrine." loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Our Story -->
+  <section id="story" class="chapter" aria-labelledby="story-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 5 &middot; Our Story</p>
+      <h2 id="story-title">Our Story</h2>
+      <p class="note">Placeholder story: the moments below are generic, because no story details were supplied. They will be replaced with the couple&rsquo;s own moments.</p>
+      <ol class="moments">
+        <li><button class="moment-btn" type="button" data-index="0"><strong>First meeting</strong><span>A chance meeting, a shared smile.</span></button></li>
+        <li><button class="moment-btn" type="button" data-index="1"><strong>Growing together</strong><span>Walks, filter coffee, and long talks.</span></button></li>
+        <li><button class="moment-btn" type="button" data-index="2"><strong>The promise</strong><span>Two families, one blessing, one day.</span></button></li>
+      </ol>
+      <figure>
+        <img id="story-img" src="screenshots/our-story.png" alt="Brass-framed wedding photographs hanging across the courtyard." loading="lazy">
+        <figcaption id="story-caption">Our story, in the sunlit courtyard.</figcaption>
+      </figure>
+      <p><button id="open-gallery" class="button" type="button">View photographs</button></p>
+      <dialog id="gallery" aria-labelledby="gallery-title">
+        <h3 id="gallery-title">Photographs</h3>
+        <img id="gallery-img" src="screenshots/our-story.png" alt="Brass-framed wedding photographs hanging across the courtyard.">
+        <p id="gallery-caption">Our story, in the sunlit courtyard.</p>
+        <div class="dialog-buttons">
+          <button id="gallery-prev" class="button" type="button">&larr; Previous</button>
+          <button id="gallery-next" class="button" type="button">Next &rarr;</button>
+          <button id="gallery-close" class="button" type="button">Close</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <!-- 6. Muhurtham -->
+  <section id="muhurtham" class="chapter" aria-labelledby="muhurtham-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 6 &middot; Dusk</p>
+      <h2 id="muhurtham-title">Muhurtham</h2>
+      <p>At dusk, the five-wick brass kuthuvilakku stands at the centre of the courtyard. Tap each wick to light it &mdash; each flame reveals one detail of the day.</p>
+      <figure>
+        <img src="screenshots/muhurtham.png" alt="A lit kuthuvilakku below five date medallions at dusk." loading="lazy">
+      </figure>
+      <div class="wicks" role="group" aria-label="Five lamp wicks">
+        <button class="wick-btn" type="button" data-wick="0" aria-pressed="false">Wick 1<span class="flame" aria-hidden="true"></span></button>
+        <button class="wick-btn" type="button" data-wick="1" aria-pressed="false">Wick 2<span class="flame" aria-hidden="true"></span></button>
+        <button class="wick-btn" type="button" data-wick="2" aria-pressed="false">Wick 3<span class="flame" aria-hidden="true"></span></button>
+        <button class="wick-btn" type="button" data-wick="3" aria-pressed="false">Wick 4<span class="flame" aria-hidden="true"></span></button>
+        <button class="wick-btn" type="button" data-wick="4" aria-pressed="false">Wick 5<span class="flame" aria-hidden="true"></span></button>
+      </div>
+      <ul class="medallions">
+        <li class="medallion" data-medallion="0" hidden><strong>Date</strong> &mdash; Wednesday, 14 January 2032</li>
+        <li class="medallion" data-medallion="1" hidden><strong>Time</strong> &mdash; 07:30&ndash;09:00 Asia/Kolkata</li>
+        <li class="medallion" data-medallion="2" hidden><strong>City</strong> &mdash; Chennai, Tamil Nadu</li>
+        <li class="medallion" data-medallion="3" hidden><strong>Couple</strong> &mdash; Sreejith &amp; Nilla</li>
+        <li class="medallion" data-medallion="4" hidden><strong>Venue</strong> &mdash; <em>[venue: placeholder &mdash; to be announced]</em></li>
+      </ul>
+      <div id="calendar-box" hidden>
+        <h3>Countdown to the muhurtham</h3>
+        <p id="countdown" aria-live="polite">Counting down&hellip;</p>
+        <p>
+          <a id="gcal-link" class="button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sreejith%20%26%20Nilla%20Wedding&amp;dates=20320114T020000Z/20320114T033000Z&amp;details=Sreejith%20and%20Nilla%20wedding%20muhurtham%2C%20Chennai.&amp;location=Chennai%2C%20Tamil%20Nadu" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <button id="ics-btn" class="button" type="button">Download .ics file</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Celebrations -->
+  <section id="celebrations" class="chapter" aria-labelledby="celebrations-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 7 &middot; Night</p>
+      <h2 id="celebrations-title">The Celebrations</h2>
+      <p>Five celebrations, five cards. Tap a card to flip it and see the venue, dress code and silk colours. <span class="note">Schedules and venues below are placeholders.</span></p>
+      <figure>
+        <img src="screenshots/celebrations.png" alt="Five photo-led celebration cards in the night courtyard." loading="lazy">
+      </figure>
+      <div class="cards">
+        <article class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h3>Nichayathartham</h3><p>The engagement &mdash; betel, coconut and jasmine on burgundy silk.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
+          <div class="flip-back"><h3>Nichayathartham</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Silk saree / veshti</p><p>Silk: burgundy &amp; gold</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
+        </div></article>
+        <article class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h3>Nalangu</h3><p>Turmeric, marigolds and laughter on a banana leaf.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
+          <div class="flip-back"><h3>Nalangu</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Yellow &amp; turmeric tones</p><p>Silk: turmeric yellow</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
+        </div></article>
+        <article class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h3>Mappillai Azhaippu</h3><p>The groom is welcomed with nadaswaram and lamps.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
+          <div class="flip-back"><h3>Mappillai Azhaippu</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Festive silk</p><p>Silk: crimson &amp; gold</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
+        </div></article>
+        <article class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h3>Muhurtham</h3><p>The sacred tying of the thaali, before the homam flame.</p><p>14 January 2032, 07:30&ndash;09:00</p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
+          <div class="flip-back"><h3>Muhurtham</h3><p>Venue: <em>[placeholder]</em>, Chennai</p><p>Dress code: Wedding silk</p><p>Silk: turmeric yellow &amp; red</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
+        </div></article>
+        <article class="flip-card"><div class="flip-inner">
+          <div class="flip-front"><h3>Reception</h3><p>An evening of blessings, music and dinner.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
+          <div class="flip-back"><h3>Reception</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Evening festive</p><p>Silk: peacock teal &amp; ivory</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Venue -->
+  <section id="venue" class="chapter" aria-labelledby="venue-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 8 &middot; The Venue</p>
+      <h2 id="venue-title">The Venue</h2>
+      <figure>
+        <img src="screenshots/venue.png" alt="A miniature temple diorama beside the venue directions card." loading="lazy">
+      </figure>
+      <article class="venue-card">
+        <h3>Venue <span class="note">&mdash; placeholder</span></h3>
+        <p><strong>Temple / mandapam name:</strong> <em>[to be announced]</em></p>
+        <p><strong>Address:</strong> <em>[no venue address was supplied &mdash; placeholder]</em></p>
+        <p><strong>City:</strong> Chennai, Tamil Nadu</p>
+        <p>Map, phone and WhatsApp links are placeholders too &mdash; they will be added once the venue is confirmed.</p>
+        <p>
+          <button class="button" type="button" disabled title="Placeholder — no map link yet">Directions (coming soon)</button>
+        </p>
+        <details>
+          <summary>Travel notes</summary>
+          <p><em>Placeholder:</em> travel and parking notes will be added with the venue details.</p>
+        </details>
+      </article>
+      <p>Turn the temple model in the 3D scene behind this card:</p>
+      <p>
+        <button id="rotate-left" class="button" type="button">&larr; Turn left</button>
+        <button id="rotate-right" class="button" type="button">Turn right &rarr;</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. Feast -->
+  <section id="feast" class="chapter" aria-labelledby="feast-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 9 &middot; The Feast</p>
+      <h2 id="feast-title">The Feast</h2>
+      <p class="note">Sample menu &mdash; placeholder. No menu was supplied, so this is a generic Tamil wedding leaf, in serving order.</p>
+      <figure>
+        <img src="screenshots/feast.png" alt="An overhead view of a banana leaf filled with dishes." loading="lazy">
+      </figure>
+      <div id="leaf" class="leaf" aria-label="Banana leaf">
+        <p class="leaf-empty">The leaf is empty. Serve the first dish.</p>
+      </div>
+      <p id="feast-status" aria-live="polite">0 of 8 dishes served.</p>
+      <p>
+        <button id="serve-btn" class="button" type="button">Serve the next dish</button>
+        <button id="clear-leaf" class="button" type="button" hidden>Clear the leaf</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- 10. RSVP -->
+  <section id="rsvp" class="chapter" aria-labelledby="rsvp-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 10 &middot; Your Reply</p>
+      <h2 id="rsvp-title">Your Reply (RSVP)</h2>
+      <figure>
+        <img src="screenshots/rsvp.png" alt="A lamp-lit RSVP shrine with attendance, guest and meal controls." loading="lazy">
+      </figure>
+      <p class="note">This is a showcase demo: your reply is saved only in this browser (localStorage). There is no server, and nothing is sent to the couple.</p>
+      <form id="rsvp-form">
+        <label for="guest-name">Your name <span aria-hidden="true">*</span></label>
+        <input id="guest-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
+        <fieldset>
+          <legend>Will you attend?</legend>
+          <label><input type="radio" name="attending" value="yes" checked> Yes, with joy</label>
+          <label><input type="radio" name="attending" value="no"> Sorry, cannot attend</label>
+        </fieldset>
+        <label for="guest-count">Number of guests (including you)</label>
+        <select id="guest-count" name="guests">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+        <label for="meal-choice">Meal preference</label>
+        <select id="meal-choice" name="meal">
+          <option>Vegetarian</option><option>Vegan</option><option>Non-vegetarian</option>
+        </select>
+        <fieldset>
+          <legend>Events you will join</legend>
+          <label><input type="checkbox" name="events" value="Muhurtham" checked> Muhurtham</label>
+          <label><input type="checkbox" name="events" value="Reception"> Reception</label>
+          <label><input type="checkbox" name="events" value="Nalangu"> Nalangu</label>
+        </fieldset>
+        <button class="button" type="submit">Seal my reply</button>
+      </form>
+      <p id="rsvp-confirm" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <!-- 11. Blessings -->
+  <section id="blessings" class="chapter" aria-labelledby="blessings-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 11 &middot; Shower Your Blessings</p>
+      <h2 id="blessings-title">Shower Your Blessings</h2>
+      <figure>
+        <img src="screenshots/blessings.png" alt="A gold-framed photograph in a shrine above the temple tank." loading="lazy">
+      </figure>
+      <p>Tap the tank below to scatter akshathai rice and petals. The count is kept only in this browser.</p>
+      <div id="blessing-area" class="blessing-area" role="button" tabindex="0" aria-label="Tap to scatter rice and petals">
+        <span class="tank-label">Temple tank &mdash; tap here</span>
+      </div>
+      <p>Blessings scattered: <strong id="blessing-count">0</strong></p>
+      <form id="blessing-form">
+        <label for="blessing-text">Leave a short blessing</label>
+        <input id="blessing-text" name="blessing" type="text" maxlength="120" placeholder="e.g. Vazhga valamudan!">
+        <button class="button" type="submit">Send as a floating lamp</button>
+      </form>
+      <div id="blessing-lamps" class="blessing-lamps" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 12. Thousand Lamps finale -->
+  <section id="finale" class="chapter" aria-labelledby="finale-title">
+    <div class="card">
+      <p class="eyebrow">Chapter 12 &middot; Finale</p>
+      <h2 id="finale-title">A Thousand Lamps</h2>
+      <p>Light one small agal deepam, and a wave of flames will travel across the courtyard and the temple tank.</p>
+      <p><button id="light-first" class="button" type="button">Light the first lamp</button></p>
+      <div id="lamp-grid" class="lamp-grid" aria-hidden="true"></div>
+      <p id="finale-message" aria-live="polite"></p>
+      <p class="closing">Sreejith &amp; Nilla<br><span class="tamil">வாழ்க வளமுடன் &mdash; Vazhga valamudan!</span><br>14 January 2032 &middot; Chennai</p>
+      <p><a class="button" href="#opening" id="back-top">Return to the beginning &uarr;</a></p>
+      <p class="note">Showcase build &mdash; static site, procedural 3D from Three.js primitives, no external 3D models, no server. Family, venue and menu details are placeholders until confirmed.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Sreejith &amp; Nilla &middot; 14 January 2032 &middot; Chennai &middot; Showcase build, not a real invitation yet.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
