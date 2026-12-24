@@ -324,3 +324,42 @@ body{background:#f7d9a8}
 body{padding-bottom:130px}
 @media (max-width:900px){.hud-hint{display:none}#travel-status::before{content:"📍 Now: "}#minimap{min-width:44vw}}
 @media (max-width:560px){#minimap-labels{display:none}.hud-now{order:2}#minimap{order:3;min-width:38vw}}
+
+/* ===== 2026-12-24f polish: leaves, crops, bleed, path, signs, ornament ===== */
+html,body{overflow-x:clip}
+main{overflow-x:clip}
+.chapter{overflow:hidden}
+/* 1. Banana leaves: proper SVG leaf shapes with centre veins, edge-framing only */
+.scene-leaves{width:min(190px,15vw);height:62vh;opacity:.96;background-repeat:no-repeat;background-size:100% 100%;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 520'%3E%3Cg stroke='%230d4d2c' stroke-width='2'%3E%3Cpath d='M-10 40 C60 10 150 18 205 70 C140 92 55 88 -10 40Z' fill='%231e7a46'/%3E%3Cpath d='M-8 42 C60 44 135 55 200 68' fill='none' stroke='%23bfe3c8' stroke-width='2.5'/%3E%3Cpath d='M-12 150 C55 105 140 100 200 140 C135 172 50 178 -12 150Z' fill='%23166b3a'/%3E%3Cpath d='M-10 152 C60 140 135 138 196 140' fill='none' stroke='%23a8d8b8' stroke-width='2.5'/%3E%3Cpath d='M-14 265 C50 215 130 205 192 240 C130 278 45 288 -14 265Z' fill='%232a8a50'/%3E%3Cpath d='M-12 266 C55 250 128 244 188 240' fill='none' stroke='%23cdeccd' stroke-width='2.5'/%3E%3Cpath d='M-16 385 C45 335 120 322 180 352 C120 392 40 404 -16 385Z' fill='%23145c32'/%3E%3Cpath d='M-14 386 C50 368 118 360 176 352' fill='none' stroke='%239fd0ae' stroke-width='2.5'/%3E%3Cpath d='M-18 500 C40 455 110 445 165 468 C110 505 35 518 -18 500Z' fill='%231e7a46'/%3E%3Cpath d='M-16 500 C45 485 108 478 161 468' fill='none' stroke='%23bfe3c8' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E")}
+.leaves-left{left:-3vw;transform:rotate(6deg)}
+.leaves-right{right:-3vw;transform:scaleX(-1) rotate(6deg)}
+/* 2. Gopuram crop: tower body only, no baked lettering top or bottom */
+.scene-gopuram img{object-position:50% 51%;transform:scale(3.3);transform-origin:50% 51%}
+.frame-gopuram img{transform:scale(3.3);transform-origin:50% 51%}
+/* 3. Right scene: crop to lamp photo only — no Celebrations heading/date bleed */
+.scene-mandapam{width:min(300px,30vw)}
+.scene-mandapam img{object-position:78% 46%;transform:scale(3.6);transform-origin:78% 46%}
+/* 4. Flower path: stronger stone slabs + petals, foreground centre-bottom */
+.scene-path{width:min(640px,80vw);height:52vh;opacity:1;z-index:1;
+ background:
+  radial-gradient(circle 7px at 30% 78%,#f472b6 96%,transparent),radial-gradient(circle 6px at 58% 88%,#fbbf24 96%,transparent),
+  radial-gradient(circle 7px at 72% 70%,#fff1f2 96%,transparent),radial-gradient(circle 6px at 42% 62%,#e11d63 96%,transparent),
+  radial-gradient(circle 6px at 66% 52%,#f59e0b 96%,transparent),radial-gradient(circle 5px at 36% 44%,#f9a8d4 96%,transparent),
+  repeating-linear-gradient(90deg,transparent 0 118px,rgba(90,64,38,.55) 118px 122px),
+  repeating-linear-gradient(180deg,#c9ab82 0 40px,#8a6d4a 40px 45px,#b99b78 45px 86px,#8a6d4a 86px 91px);
+ border-left:14px solid #6e5233;border-right:14px solid #6e5233;
+ box-shadow:0 -18px 50px rgba(90,55,15,.35)}
+.scene-petals{height:36vh;z-index:2;
+ background:radial-gradient(ellipse 12px 7px at 34% 82%,#f472b6 96%,transparent),radial-gradient(ellipse 11px 6px at 47% 92%,#fbbf24 96%,transparent),radial-gradient(ellipse 12px 7px at 58% 80%,#fff1f2 96%,transparent),radial-gradient(ellipse 11px 6px at 67% 94%,#e11d63 96%,transparent),radial-gradient(ellipse 10px 6px at 41% 68%,#f59e0b 96%,transparent),radial-gradient(ellipse 10px 6px at 62% 66%,#f9a8d4 96%,transparent),radial-gradient(ellipse 9px 5px at 52% 74%,#f472b6 96%,transparent)}
+/* 5. Chapter signs clear of bottom HUD */
+@media (min-width:980px){
+ .chapter-nav a:nth-child(1),.chapter-nav a:nth-child(7){top:19%}
+ .chapter-nav a:nth-child(2),.chapter-nav a:nth-child(8){top:31%}
+ .chapter-nav a:nth-child(3),.chapter-nav a:nth-child(9){top:43%}
+ .chapter-nav a:nth-child(4),.chapter-nav a:nth-child(10){top:55%}
+ .chapter-nav a:nth-child(5),.chapter-nav a:nth-child(11){top:67%}
+ .chapter-nav a:nth-child(6),.chapter-nav a:nth-child(12){top:79%}
+}
+/* 6. Ornament is inline SVG now */
+.invite-ornament{line-height:0;margin:0 0 2px}
