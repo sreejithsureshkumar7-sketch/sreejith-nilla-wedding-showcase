@@ -1,442 +1,138 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sreejith &amp; Nilla — A Tamil Wedding in 3D</title>
-<meta name="description" content="A static 3D Tamil wedding invitation for Sreejith & Nilla — 14 January 2032, 07:30–09:00, Chennai. A showcase build.">
-<link rel="stylesheet" href="styles.css?v=20261224j">
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
-</script>
-<style>/* critical countdown: styled even if cached stylesheet is stale */
-.countdown-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:16px auto}
-.cd-box{background:linear-gradient(160deg,#0b4a36,#06382a);color:#f3dfba;border:2px solid #c99700;border-radius:12px;padding:12px 4px;text-align:center}
-.cd-box strong{display:block;font-size:clamp(22px,6vw,34px);line-height:1.1;color:#e8b64c}
-.cd-box span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#ead9c2}
-</style>
-</head>
-<body>
-<a class="skip-link" href="#opening">Skip to the invitation</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="sky-fallback" aria-hidden="true"></div>
-
-
-<header class="topbar">
-  <div class="name-card"><span class="lotus" aria-hidden="true">🪷</span><span class="name-card-text"><span class="topbar-names" id="topbar-names">Sreejith &amp; Nilla</span><small>Wedding Journey</small></span></div>
-  <button id="lang-toggle" type="button" aria-pressed="false" title="Tamil / English">தமிழ் <span class="lang-en">EN</span></button>
-  <div class="topbar-actions">
-    <button id="share-invite" type="button">⤴ Share</button>
-    <button id="edit-details-btn" type="button">✎ Edit Details</button>
-    <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
-  </div>
-</header>
-
-<nav class="chapter-nav" aria-label="Chapters">
-  <a href="#opening" data-en="Opening" data-ta="தொடக்கம்">Opening</a>
-  <a href="#gopuram" data-en="Gopuram" data-ta="கோபுரம்">Gopuram</a>
-  <a href="#threshold" data-en="Threshold" data-ta="வாசல்">Threshold</a>
-  <a href="#hall" data-en="Hall" data-ta="மண்டபம்">Hall</a>
-  <a href="#story" data-en="Story" data-ta="கதை">Story</a>
-  <a href="#muhurtham" data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</a>
-  <a href="#celebrations" data-en="Celebrations" data-ta="கொண்டாட்டங்கள்">Celebrations</a>
-  <a href="#venue" data-en="Venue" data-ta="இடம்">Venue</a>
-  <a href="#feast" data-en="Feast" data-ta="விருந்து">Feast</a>
-  <a href="#rsvp" data-en="RSVP" data-ta="பதில்">RSVP</a>
-  <a href="#blessings" data-en="Blessings" data-ta="வாழ்த்துகள்">Blessings</a>
-  <a href="#finale" data-en="Lamps" data-ta="விளக்குகள்">Lamps</a>
-</nav>
-
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sreejith &amp; Nilla — Wedding · 2D Flat</title><meta name="description" content="Sreejith and Nilla Tamil traditional wedding showcase in 2D flat style, with countdown and editable details.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fdf6e9;color:#173f35}
+header{background:#0b5d4e;color:#f7e8c3;text-align:center;padding:18px 16px 14px;position:relative}
+header h1{margin:0;font-size:clamp(26px,4.5vw,46px);letter-spacing:3px;font-weight:600}
+header h1 span{display:block;font-size:.42em;letter-spacing:12px;color:#e9c979;margin-top:2px}
+header p{margin:6px 0 0;letter-spacing:3px;font-size:12px;color:#cfe8d8}
+main{position:relative;max-width:1400px;margin:0 auto}
+#scene{width:100%;height:auto;display:block}
+.pin{cursor:pointer}.pin circle{fill:#fffdf4;stroke:#c9a24b;stroke-width:3}.pin text{text-anchor:middle;fill:#0b5d4e;font-weight:700;pointer-events:none}
+.pin rect{fill:#fffdf4;stroke:#e3d3a8}.pin.active circle{fill:#0b5d4e}.pin.active .num{fill:#f7e8c3}
+#card{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(380px,90vw);background:#fffdf4;border:2px solid #d9bd7a;border-radius:18px;padding:20px 22px;text-align:center;box-shadow:0 18px 44px #5a431533}
+#card .mono{font-size:30px;color:#0b5d4e}#card small{letter-spacing:2px;color:#8a6d2f}
+#card h2{margin:6px 0;font-size:32px;color:#0b5d4e;font-weight:600}#card h2 span{color:#c9a24b;font-size:.6em;display:block}
+#when{font-size:17px;line-height:1.6}
+#count{display:flex;gap:8px;justify-content:center;margin:14px 0}
+#count div{background:#0b5d4e;color:#f7e8c3;border-radius:10px;padding:8px 0;width:64px}
+#count b{display:block;font-size:24px}#count i{font-style:normal;font-size:10px;letter-spacing:2px}
+button{font-family:inherit;cursor:pointer}
+#edit{background:#0b5d4e;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:15px}
+#chap{position:absolute;left:16px;bottom:74px;max-width:min(340px,86vw);background:#fffdf4;border:1px solid #e3d3a8;border-radius:14px;padding:13px 16px;box-shadow:0 12px 30px #5a431533}
+#chap h3{margin:0 0 4px;color:#0b5d4e}#chap p{margin:0;line-height:1.5;font-size:15px}
+#bar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:#fffdf4;border:1px solid #e3d3a8;border-radius:999px;display:flex;align-items:center;gap:14px;padding:8px 10px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px #5a431533}
+#bar button{border:0;background:#0b5d4e;color:#f7e8c3;width:36px;height:36px;border-radius:50%;font-size:18px}
+dialog{border:2px solid #d9bd7a;border-radius:16px;background:#fffdf4;padding:22px;width:min(400px,92vw);color:#173f35}
+dialog label{display:block;margin:10px 0 3px;font-weight:700;font-size:14px}
+dialog input{width:100%;padding:9px;border:1px solid #cbbd93;border-radius:8px;font:inherit}
+dialog .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+dialog button{border:0;border-radius:999px;padding:9px 18px;background:#0b5d4e;color:#fff}
+dialog button.ghost{background:#e9dfc4;color:#173f35}
+footer{background:#0b5d4e;color:#f7e8c3;text-align:center;padding:12px;letter-spacing:3px;font-size:13px}
+@media(max-width:760px){#card{top:44%;padding:14px}#card h2{font-size:24px}#chap{display:none}}
+</style></head><body>
+<header><h1 id="htitle">SREEJITH &amp; NILLA<span>WEDDING</span></h1><p>TAMIL TRADITIONAL</p></header>
 <main>
-  <!-- 1. Lantern opening -->
-  <section id="opening" class="chapter" aria-labelledby="opening-title">
-    <div class="card hero">
-      <p class="invite-ornament" aria-hidden="true"><svg width="72" height="30" viewBox="0 0 72 30" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-linecap="round"><path d="M36 4 C40 10 40 16 36 21 C32 16 32 10 36 4Z" fill="#e8b64c" fill-opacity=".35"/><path d="M20 9 C27 11 32 16 34 22 C26 22 21 17 20 9Z" fill="#0b4a36" fill-opacity=".18"/><path d="M52 9 C45 11 40 16 38 22 C46 22 51 17 52 9Z" fill="#0b4a36" fill-opacity=".18"/><path d="M8 25 C22 29 50 29 64 25"/></svg></p><p class="eyebrow invite-eyebrow">The Wedding of</p>
-      <h1 id="opening-title">Sreejith <span class="amp">&amp;</span> Nilla</h1>
-      <p class="date" id="hero-date">14 January 2032 &middot; 07:30&ndash;09:00 Asia/Kolkata</p>
-      <p class="city" id="hero-city">📍 Chennai, Tamil Nadu</p>
-      <p class="hero-venue" id="hero-venue">Temple Courtyard</p>
-      <div class="countdown-boxes" role="timer" aria-label="Countdown to the muhurtham">
-        <div class="cd-box"><strong id="cd-days">–</strong><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
-        <div class="cd-box"><strong id="cd-hours">–</strong><span data-en="Hours" data-ta="மணி">Hours</span></div>
-        <div class="cd-box"><strong id="cd-mins">–</strong><span data-en="Minutes" data-ta="நிமிடங்கள்">Minutes</span></div>
-        <div class="cd-box"><strong id="cd-secs">–</strong><span data-en="Seconds" data-ta="வினாடிகள்">Seconds</span></div>
-      </div>
-      <p class="begin-row"><a class="button begin-journey" href="#gopuram">Begin the Journey &rarr;</a></p>
-      <p class="share-row">
-        <button id="copy-link" class="button" type="button" data-en="Copy invite link" data-ta="அழைப்பு இணைப்பை நகலெடு">Copy invite link</button>
-        <a id="wa-share" class="button" target="_blank" rel="noopener" href="https://wa.me/?text=Sreejith%20%26%20Nilla%20wedding%20showcase%20%E2%80%94%2014%20January%202032%3A%20https%3A%2F%2Fsreejithsureshkumar7-sketch.github.io%2Fsreejith-nilla-wedding-showcase%2F" data-en="Share on WhatsApp" data-ta="WhatsApp-இல் பகிர்">Share on WhatsApp</a>
-      </p>
-      <p id="share-status" class="note" aria-live="polite" hidden></p>
-      <p class="hero-long">Two families, one temple walk. Scroll down and travel with us &mdash; from sky lanterns at dawn, through the gopuram and pillared hall, to a thousand lamps at night.</p>
-      <figure>
-        <div class="img-frame frame-lantern"><img src="screenshots/lantern-opening.png?v=20261224j" alt="Paper lanterns lift through clouds above the invitation title." loading="eager"></div>
-      </figure>
-      
-      <p class="note">Showcase build: a static demo site. No server, no account, no booking is made here.</p>
-    </div>
-  </section>
-
-  <!-- 2. Gopuram arrival -->
-  <section id="gopuram" class="chapter" aria-labelledby="gopuram-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 2 &middot; Arrival</p>
-      <h2 id="gopuram-title">The Gopuram</h2>
-      <p>We descend from the clouds towards the painted tower. The gopuram rises in tiers above the temple walls, framed by palms &mdash; the first sight of the wedding morning.</p>
-      <figure>
-        <div class="img-frame frame-gopuram"><img src="screenshots/gopuram.png?v=20261224j" alt="The couple's names above a painted gopuram framed by palms." loading="lazy"></div>
-        <figcaption>The painted gopuram at dawn.</figcaption>
-      </figure>
-      <p class="tamil">வணக்கம் &mdash; Vanakkam. You are warmly invited.</p>
-    </div>
-  </section>
-
-  <!-- 3. Threshold -->
-  <section id="threshold" class="chapter" aria-labelledby="threshold-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 3 &middot; The Threshold</p>
-      <h2 id="threshold-title">The Threshold &amp; the Kolam</h2>
-      <p>Before the heavy wooden doors, a white rice-flour kolam is drawn on stone. Scroll, or tap the kolam, to reveal it stroke by stroke.</p>
-      <div class="kolam-wrap">
-        <svg id="kolam-svg" viewBox="0 0 200 200" role="img" aria-label="Kolam pattern, revealed as you scroll or tap">
-          <g fill="none" stroke="#fff8e1" stroke-width="2.5" stroke-linecap="round">
-            <circle class="kolam-path" cx="100" cy="100" r="18"/>
-            <circle class="kolam-path" cx="100" cy="100" r="38"/>
-            <circle class="kolam-path" cx="100" cy="100" r="58"/>
-            <path class="kolam-path" d="M100 20 C120 55 120 75 100 82 C80 75 80 55 100 20 Z"/>
-            <path class="kolam-path" d="M100 180 C120 145 120 125 100 118 C80 125 80 145 100 180 Z"/>
-            <path class="kolam-path" d="M20 100 C55 80 75 80 82 100 C75 120 55 120 20 100 Z"/>
-            <path class="kolam-path" d="M180 100 C145 80 125 80 118 100 C125 120 145 120 180 100 Z"/>
-            <path class="kolam-path" d="M42 42 L78 78 M158 42 L122 78 M42 158 L78 122 M158 158 L122 122"/>
-            <circle class="kolam-path" cx="100" cy="100" r="78" stroke-dasharray="4 6"/>
-          </g>
-          <circle cx="100" cy="100" r="6" fill="#ffb300"/>
-        </svg>
-        <p id="kolam-progress" aria-live="polite">Kolam revealed: 0%</p>
-        <button id="kolam-tap" class="button" type="button">Trace the kolam</button>
-      </div>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/threshold.png?v=20261224j" alt="A white kolam drawn on stone at the temple entrance." loading="lazy"></div>
-      </figure>
-      <p>Ring a bell as you enter. Sound only plays if you turn sound on, above.</p>
-      <div class="bell-row">
-        <button class="button bell-btn" type="button" data-note="523">Ring the left bell</button>
-        <button class="button bell-btn" type="button" data-note="659">Ring the right bell</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Pillar Hall -->
-  <section id="hall" class="chapter" aria-labelledby="hall-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 4 &middot; The Pillar Hall</p>
-      <h2 id="hall-title">The Pillar Hall</h2>
-      <p>A long granite mandapam: carved piers, relief panels, slanting light and shallow lamp pools. At its end, the palm-leaf invitation opens.</p>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/pillar-hall.png?v=20261224j" alt="Carved columns and slanting light inside the pillared hall." loading="lazy"></div>
-        <figcaption>The pillared hall in daylight.</figcaption>
-      </figure>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/palm-leaf-invitation.png?v=20261224j" alt="A lit palm-leaf invitation at the end of the hall." loading="lazy"></div>
-        <figcaption>Olai chuvadi &mdash; the palm-leaf invitation.</figcaption>
-      </figure>
-      <h3>Family scrolls</h3>
-      <p class="note">Placeholder: family names have not been supplied yet, so the scrolls below use generic wording. Real family lines will replace them.</p>
-      <div class="scroll-row">
-        <article class="scroll-card">
-          <h4>Sreejith&rsquo;s family</h4>
-          <p class="scroll-text" hidden>With the blessings of Sreejith&rsquo;s family &mdash; <em>[family names: placeholder]</em></p>
-          <button class="button unfurl-btn" type="button" aria-expanded="false">Unfurl this scroll</button>
-        </article>
-        <article class="scroll-card">
-          <h4>Nilla&rsquo;s family</h4>
-          <p class="scroll-text" hidden>With the blessings of Nilla&rsquo;s family &mdash; <em>[family names: placeholder]</em></p>
-          <button class="button unfurl-btn" type="button" aria-expanded="false">Unfurl this scroll</button>
-        </article>
-      </div>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/family-scrolls.png?v=20261224j" alt="Two maroon family scrolls unfurled beside the hall shrine." loading="lazy"></div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 5. Our Story -->
-  <section id="story" class="chapter" aria-labelledby="story-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 5 &middot; Our Story</p>
-      <h2 id="story-title" data-en="Our Story" data-ta="எங்கள் கதை">Our Story</h2>
-      <p class="note">Placeholder story: the moments below are generic, because no story details were supplied. They will be replaced with the couple&rsquo;s own moments.</p>
-      <ol class="moments">
-        <li><button class="moment-btn" type="button" data-index="0"><strong>First meeting</strong><span>A chance meeting, a shared smile.</span></button></li>
-        <li><button class="moment-btn" type="button" data-index="1"><strong>Growing together</strong><span>Walks, filter coffee, and long talks.</span></button></li>
-        <li><button class="moment-btn" type="button" data-index="2"><strong>The promise</strong><span>Two families, one blessing, one day.</span></button></li>
-      </ol>
-      <figure>
-        <div class="img-frame frame-crop"><img id="story-img" src="screenshots/our-story.png?v=20261224j" alt="Brass-framed wedding photographs hanging across the courtyard." loading="lazy"></div>
-        <figcaption id="story-caption">Our story, in the sunlit courtyard.</figcaption>
-      </figure>
-      <p><button id="open-gallery" class="button" type="button">View photographs</button></p>
-      <dialog id="gallery" aria-labelledby="gallery-title">
-        <h3 id="gallery-title">Photographs</h3>
-        <div class="img-frame frame-crop"><img id="gallery-img" src="screenshots/our-story.png?v=20261224j" alt="Brass-framed wedding photographs hanging across the courtyard."></div>
-        <p id="gallery-caption">Our story, in the sunlit courtyard.</p>
-        <div class="dialog-buttons">
-          <button id="gallery-prev" class="button" type="button">&larr; Previous</button>
-          <button id="gallery-next" class="button" type="button">Next &rarr;</button>
-          <button id="gallery-close" class="button" type="button">Close</button>
-        </div>
-      </dialog>
-    </div>
-  </section>
-
-  <!-- 6. Muhurtham -->
-  <section id="muhurtham" class="chapter" aria-labelledby="muhurtham-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 6 &middot; Dusk</p>
-      <h2 id="muhurtham-title" data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</h2>
-      <p>At dusk, the five-wick brass kuthuvilakku stands at the centre of the courtyard. Tap each wick to light it &mdash; each flame reveals one detail of the day.</p>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/muhurtham.png?v=20261224j" alt="A lit kuthuvilakku below five date medallions at dusk." loading="lazy"></div>
-      </figure>
-      <div class="wicks" role="group" aria-label="Five lamp wicks">
-        <button class="wick-btn" type="button" data-wick="0" aria-pressed="false">Wick 1<span class="flame" aria-hidden="true"></span></button>
-        <button class="wick-btn" type="button" data-wick="1" aria-pressed="false">Wick 2<span class="flame" aria-hidden="true"></span></button>
-        <button class="wick-btn" type="button" data-wick="2" aria-pressed="false">Wick 3<span class="flame" aria-hidden="true"></span></button>
-        <button class="wick-btn" type="button" data-wick="3" aria-pressed="false">Wick 4<span class="flame" aria-hidden="true"></span></button>
-        <button class="wick-btn" type="button" data-wick="4" aria-pressed="false">Wick 5<span class="flame" aria-hidden="true"></span></button>
-      </div>
-      <ul class="medallions">
-        <li class="medallion" data-medallion="0" hidden><strong>Date</strong> &mdash; <span id="med-date">Wednesday, 14 January 2032</span></li>
-        <li class="medallion" data-medallion="1" hidden><strong>Time</strong> &mdash; 07:30&ndash;09:00 Asia/Kolkata</li>
-        <li class="medallion" data-medallion="2" hidden><strong>City</strong> &mdash; <span id="med-city">Chennai, Tamil Nadu</span></li>
-        <li class="medallion" data-medallion="3" hidden><strong>Couple</strong> &mdash; Sreejith &amp; Nilla</li>
-        <li class="medallion" data-medallion="4" hidden><strong>Venue</strong> &mdash; <em>[venue: placeholder &mdash; to be announced]</em></li>
-      </ul>
-      <div id="calendar-box" hidden>
-        <h3>Countdown to the muhurtham</h3>
-        <p id="countdown" aria-live="polite">Counting down&hellip;</p>
-        <p>
-          <a id="gcal-link" class="button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sreejith%20%26%20Nilla%20Wedding&amp;dates=20320114T020000Z/20320114T033000Z&amp;details=Sreejith%20and%20Nilla%20wedding%20muhurtham%2C%20Chennai.&amp;location=Chennai%2C%20Tamil%20Nadu" target="_blank" rel="noopener">Add to Google Calendar</a>
-          <button id="ics-btn" class="button" type="button">Download .ics file</button>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Celebrations -->
-  <section id="celebrations" class="chapter" aria-labelledby="celebrations-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 7 &middot; Night</p>
-      <h2 id="celebrations-title" data-en="The Celebrations" data-ta="கொண்டாட்டங்கள்">The Celebrations</h2>
-      <p>Five celebrations, five cards. Tap a card to flip it and see the venue, dress code and silk colours. <span class="note">Schedules and venues below are placeholders.</span></p>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/celebrations.png?v=20261224j" alt="Five photo-led celebration cards in the night courtyard." loading="lazy"></div>
-      </figure>
-      <div class="cards">
-        <article class="flip-card"><div class="flip-inner">
-          <div class="flip-front"><h3>Nichayathartham</h3><p>The engagement &mdash; betel, coconut and jasmine on burgundy silk.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
-          <div class="flip-back"><h3>Nichayathartham</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Silk saree / veshti</p><p>Silk: burgundy &amp; gold</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
-        </div></article>
-        <article class="flip-card"><div class="flip-inner">
-          <div class="flip-front"><h3>Nalangu</h3><p>Turmeric, marigolds and laughter on a banana leaf.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
-          <div class="flip-back"><h3>Nalangu</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Yellow &amp; turmeric tones</p><p>Silk: turmeric yellow</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
-        </div></article>
-        <article class="flip-card"><div class="flip-inner">
-          <div class="flip-front"><h3>Mappillai Azhaippu</h3><p>The groom is welcomed with nadaswaram and lamps.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
-          <div class="flip-back"><h3>Mappillai Azhaippu</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Festive silk</p><p>Silk: crimson &amp; gold</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
-        </div></article>
-        <article class="flip-card"><div class="flip-inner">
-          <div class="flip-front"><h3>Muhurtham</h3><p>The sacred tying of the thaali, before the homam flame.</p><p>14 January 2032, 07:30&ndash;09:00</p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
-          <div class="flip-back"><h3>Muhurtham</h3><p>Venue: <em>[placeholder]</em>, Chennai</p><p>Dress code: Wedding silk</p><p>Silk: turmeric yellow &amp; red</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
-        </div></article>
-        <article class="flip-card"><div class="flip-inner">
-          <div class="flip-front"><h3>Reception</h3><p>An evening of blessings, music and dinner.</p><p><em>Schedule: placeholder</em></p><button class="button flip-btn" type="button" aria-expanded="false">Flip card</button></div>
-          <div class="flip-back"><h3>Reception</h3><p>Venue: <em>[placeholder]</em></p><p>Dress code: Evening festive</p><p>Silk: peacock teal &amp; ivory</p><button class="button flip-btn" type="button" aria-expanded="false">Flip back</button></div>
-        </div></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Venue -->
-  <section id="venue" class="chapter" aria-labelledby="venue-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 8 &middot; The Venue</p>
-      <h2 id="venue-title" data-en="The Venue" data-ta="திருமண இடம்">The Venue</h2>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/venue.png?v=20261224j" alt="A miniature temple diorama beside the venue directions card." loading="lazy"></div>
-      </figure>
-      <article class="venue-card">
-        <h3>Venue <span class="note">&mdash; placeholder</span></h3>
-        <p><strong>Temple / mandapam name:</strong> <em id="venue-name">[to be announced]</em></p>
-        <p><strong>Address:</strong> <em>[no venue address was supplied &mdash; placeholder]</em></p>
-        <p><strong>City:</strong> <span id="venue-city">Chennai, Tamil Nadu</span></p>
-        <p>Exact venue is a placeholder to be announced. The map link opens Chennai, Tamil Nadu (the existing city) until the venue is confirmed.</p>
-        <p>
-          <a class="button" target="_blank" rel="noopener" id="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chennai%2C%20Tamil%20Nadu" data-en="Open in Maps" data-ta="வரைபடத்தில் திற (சென்னை)">Open in Maps (Chennai)</a>
-          <a class="button" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sreejith%20%26%20Nilla%20Wedding&amp;dates=20320114T020000Z/20320114T033000Z&amp;details=Sreejith%20and%20Nilla%20wedding%20muhurtham%2C%20Chennai.&amp;location=Chennai%2C%20Tamil%20Nadu" data-en="Add to Calendar" data-ta="நாட்காட்டியில் சேர்">Add to Calendar</a>
-          <button class="button js-ics" type="button" data-en="Download .ics" data-ta=".ics பதிவிறக்கு">Download .ics</button>
-        </p>
-        <details>
-          <summary>Travel notes</summary>
-          <p><em>Placeholder:</em> travel and parking notes will be added with the venue details.</p>
-        </details>
-      </article>
-      <p>Turn the temple model in the 3D scene behind this card:</p>
-      <p>
-        <button id="rotate-left" class="button" type="button">&larr; Turn left</button>
-        <button id="rotate-right" class="button" type="button">Turn right &rarr;</button>
-      </p>
-    </div>
-  </section>
-
-  <!-- 9. Feast -->
-  <section id="feast" class="chapter" aria-labelledby="feast-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 9 &middot; The Feast</p>
-      <h2 id="feast-title" data-en="The Feast" data-ta="விருந்து">The Feast</h2>
-      <p class="note">Sample menu &mdash; placeholder. No menu was supplied, so this is a generic Tamil wedding leaf, in serving order.</p>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/feast.png?v=20261224j" alt="An overhead view of a banana leaf filled with dishes." loading="lazy"></div>
-      </figure>
-      <div id="leaf" class="leaf" aria-label="Banana leaf">
-        <p class="leaf-empty">The leaf is empty. Serve the first dish.</p>
-      </div>
-      <p id="feast-status" aria-live="polite">0 of 8 dishes served.</p>
-      <p>
-        <button id="serve-btn" class="button" type="button">Serve the next dish</button>
-        <button id="clear-leaf" class="button" type="button" hidden>Clear the leaf</button>
-      </p>
-    </div>
-  </section>
-
-  <!-- 10. RSVP -->
-  <section id="rsvp" class="chapter" aria-labelledby="rsvp-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 10 &middot; Your Reply</p>
-      <h2 id="rsvp-title" data-en="Your Reply (RSVP)" data-ta="உங்கள் பதில் (RSVP)">Your Reply (RSVP)</h2>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/rsvp.png?v=20261224j" alt="A lamp-lit RSVP shrine with attendance, guest and meal controls." loading="lazy"></div>
-      </figure>
-      <p class="note">This is a showcase demo: your reply is saved only in this browser (localStorage). There is no server, and nothing is sent to the couple.</p>
-      <form id="rsvp-form">
-        <label for="guest-name">Your name <span aria-hidden="true">*</span></label>
-        <input id="guest-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
-        <fieldset>
-          <legend>Will you attend?</legend>
-          <label><input type="radio" name="attending" value="yes" checked> Yes, with joy</label>
-          <label><input type="radio" name="attending" value="no"> Sorry, cannot attend</label>
-        </fieldset>
-        <label for="guest-count">Number of guests (including you)</label>
-        <select id="guest-count" name="guests">
-          <option>1</option><option>2</option><option>3</option><option>4</option>
-        </select>
-        <label for="meal-choice">Meal preference</label>
-        <select id="meal-choice" name="meal">
-          <option>Vegetarian</option><option>Vegan</option><option>Non-vegetarian</option>
-        </select>
-        <fieldset>
-          <legend>Events you will join</legend>
-          <label><input type="checkbox" name="events" value="Muhurtham" checked> Muhurtham</label>
-          <label><input type="checkbox" name="events" value="Reception"> Reception</label>
-          <label><input type="checkbox" name="events" value="Nalangu"> Nalangu</label>
-        </fieldset>
-        <label for="rsvp-message" data-en="Message (optional)" data-ta="செய்தி (விருப்பம்)">Message (optional)</label>
-        <textarea id="rsvp-message" name="message" rows="3" maxlength="300" placeholder="Your wishes..."></textarea>
-        <button class="button" type="submit">Seal my reply · பதில் அனுப்புங்கள்</button>
-      </form>
-      <div id="rsvp-confirm" class="confirm-card" aria-live="polite" hidden></div>
-      <p><a id="rsvp-wa" class="button" target="_blank" rel="noopener" href="https://wa.me/?text=" hidden data-en="Send reply on WhatsApp" data-ta="WhatsApp-இல் பதில் அனுப்பு">Send reply on WhatsApp</a></p>
-    </div>
-  </section>
-
-  <!-- 11. Blessings -->
-  <section id="blessings" class="chapter" aria-labelledby="blessings-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 11 &middot; Shower Your Blessings</p>
-      <h2 id="blessings-title" data-en="Shower Your Blessings" data-ta="வாழ்த்துகளை வழங்குங்கள்">Shower Your Blessings</h2>
-      <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/blessings.png?v=20261224j" alt="A gold-framed photograph in a shrine above the temple tank." loading="lazy"></div>
-      </figure>
-      <p>Tap the tank below to scatter akshathai rice and petals. The count is kept only in this browser.</p>
-      <div id="blessing-area" class="blessing-area" role="button" tabindex="0" aria-label="Tap to scatter rice and petals">
-        <span class="tank-label">Temple tank &mdash; tap here</span>
-      </div>
-      <p>Blessings scattered: <strong id="blessing-count">0</strong></p>
-      <form id="blessing-form">
-        <label for="blessing-name" data-en="Your name" data-ta="உங்கள் பெயர்">Your name</label>
-        <input id="blessing-name" name="blessing-name" type="text" maxlength="60" placeholder="Your name">
-        <label for="blessing-text" data-en="Leave a short blessing" data-ta="ஒரு வாழ்த்து எழுதுங்கள்">Leave a short blessing</label>
-        <input id="blessing-text" name="blessing" type="text" maxlength="120" placeholder="e.g. Vazhga valamudan!">
-        <button class="button" type="submit">Send as a floating lamp</button>
-      </form>
-      <div id="blessing-lamps" class="blessing-lamps" aria-live="polite"></div>
-      <h3 data-en="Blessings wall" data-ta="வாழ்த்து சுவர்">Blessings wall</h3>
-      <div id="blessing-wall" class="blessing-wall" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- 12. Thousand Lamps finale -->
-  <section id="finale" class="chapter" aria-labelledby="finale-title">
-    <div class="card">
-      <p class="eyebrow">Chapter 12 &middot; Finale</p>
-      <h2 id="finale-title" data-en="A Thousand Lamps" data-ta="ஆயிரம் விளக்குகள்">A Thousand Lamps</h2>
-      <p>Light one small agal deepam, and a wave of flames will travel across the courtyard and the temple tank.</p>
-      <p><button id="light-first" class="button" type="button">Light the first lamp · முதல் விளக்கை ஏற்றுங்கள்</button></p>
-      <div id="lamp-grid" class="lamp-grid" aria-hidden="true"></div>
-      <p id="finale-message" aria-live="polite"></p>
-      <p class="closing" id="closing-line">Sreejith &amp; Nilla<br><span class="tamil">வாழ்க வளமுடன் &mdash; Vazhga valamudan!</span><br>14 January 2032 &middot; Chennai</p>
-      <p><a class="button" href="#opening" id="back-top">Return to the beginning &uarr;</a></p>
-      <p class="note">Showcase build &mdash; static site, procedural 3D from Three.js primitives, no external 3D models, no server. Family, venue and menu details are placeholders until confirmed.</p>
-    </div>
-  </section>
+<svg id="scene" viewBox="0 0 1200 720" role="img" aria-label="Flat Tamil wedding temple scene">
+<rect width="1200" height="720" fill="#fdf6e9"/>
+<circle cx="600" cy="330" r="300" fill="#f7ead0"/><circle cx="600" cy="330" r="300" fill="none" stroke="#e3d3a8" stroke-width="2" stroke-dasharray="2 10"/>
+<g id="gopuram"></g>
+<!-- mandapam -->
+<g transform="translate(880,300)">
+<path d="M-190-70 L0-165 L190-70Z" fill="#c96a35"/><path d="M-190-70 L190-70 L160-38 L-160-38Z" fill="#a8512a"/>
+<g fill="#e9c979"><circle cx="-60" cy="-128" r="9"/><circle cx="0" cy="-150" r="11"/><circle cx="60" cy="-128" r="9"/></g>
+<g fill="#f3e5cf"><rect x="-160" y="-38" width="20" height="190"/><rect x="-70" y="-38" width="20" height="190"/><rect x="50" y="-38" width="20" height="190"/><rect x="140" y="-38" width="20" height="190"/></g>
+<g id="garlands"></g>
+<rect x="-175" y="152" width="350" height="18" fill="#d9bd7a"/>
+</g>
+<g id="bananas"></g><g id="lamps"></g><g id="flowers"></g>
+<path d="M180 700 Q330 560 470 600 Q600 640 730 600 Q900 550 1030 700" fill="none" stroke="#e8d9b8" stroke-width="46" stroke-linecap="round"/>
+<path d="M180 700 Q330 560 470 600 Q600 640 730 600 Q900 550 1030 700" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1 16" stroke-linecap="round"/>
+<g id="pins"></g>
+</svg>
+<div id="card"><div class="mono">S &amp; N</div><small>TOGETHER WITH THEIR FAMILIES</small>
+<h2 id="names">SREEJITH<span>&amp;</span>NILLA</h2><div>invite you to celebrate their wedding</div>
+<div id="when"></div>
+<div id="count"><div><b id="cd">–</b><i>DAYS</i></div><div><b id="ch">–</b><i>HOURS</i></div><div><b id="cm">–</b><i>MINS</i></div><div><b id="cs">–</b><i>SECS</i></div></div>
+<button id="edit">Edit Details ✎</button></div>
+<div id="chap"></div>
+<div id="bar"><button id="prev" aria-label="Previous chapter">‹</button><span id="now"></span><button id="next" aria-label="Next chapter">›</button></div>
 </main>
-
-<footer>
-  <p id="footer-line">Sreejith &amp; Nilla &middot; 14 January 2032 &middot; Chennai &middot; Showcase build, not a real invitation yet.</p>
-</footer>
-
-<script type="module" src="app.js?v=20261224j"></script>
-<script>/* fill countdown immediately, independent of app.js cache */
-(function(){function t(){var ms=Math.max(0,(function(){try{var d=JSON.parse(localStorage.getItem('wedding-details-v1')||'null');if(d&&d.date)return new Date(d.date+'T'+(d.time||'07:30')+':00+05:30');}catch(e){}return new Date('2032-01-14T07:30:00+05:30');})().getTime()-Date.now());
-var v=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
-['cd-days','cd-hours','cd-mins','cd-secs'].forEach(function(id,i){var e=document.getElementById(id);if(e)e.textContent=String(v[i]);});}
-t();setInterval(t,1000);})();
-</script>
-
-<!-- Travel HUD: prev/next, minimap progress, drag-look hint -->
-<div id="travel-hud" aria-label="Travel controls">
-  <div class="hud-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move <span>|</span> drag to look <span>|</span> scroll to travel</div>
-  <div class="hud-now">
-    <button id="travel-prev" type="button" aria-label="Previous chapter">◀</button>
-    <p id="travel-status">Opening</p>
-    <button id="travel-next" type="button" aria-label="Next chapter">▶</button>
-  </div>
-  <div id="minimap" aria-label="Journey progress">
-    <p class="minimap-title">✦ Chapter Path</p>
-    <div id="minimap-track"><span id="minimap-dot"></span></div>
-    <div id="minimap-labels"><span>Opening</span><span>Gopuram</span><span>Hall</span><span>Muhurtham</span><span>Venue</span><span>Feast</span><span>RSVP</span><span>Blessings</span></div>
-  </div>
-</div>
-
-<!-- Edit Details panel: change anytime, saved in this browser -->
-<div id="edit-panel" hidden role="dialog" aria-modal="true" aria-labelledby="edit-title">
-  <div class="edit-card">
-    <h2 id="edit-title">Edit Details</h2>
-    <p class="note">Change anytime. Saved in this browser only — hero, countdown, venue, calendar and share text update immediately.</p>
-    <label>Groom name <input id="ed-groom" type="text" autocomplete="off"></label>
-    <label>Bride name <input id="ed-bride" type="text" autocomplete="off"></label>
-    <label>Date <input id="ed-date" type="date"></label>
-    <label>Day (leave blank = auto from date) <input id="ed-day" type="text" placeholder="Auto" autocomplete="off"></label>
-    <label>Time <input id="ed-time" type="time"></label>
-    <label>Venue <input id="ed-venue" type="text" placeholder="[to be announced]" autocomplete="off"></label>
-    <label>Place <input id="ed-place" type="text" autocomplete="off"></label>
-    <div class="edit-actions">
-      <button id="ed-save" class="button" type="button">Save</button>
-      <button id="ed-reset" class="button" type="button">Reset to default</button>
-      <button id="ed-close" class="button" type="button">Close</button>
-    </div>
-    <p id="ed-status" aria-live="polite"></p>
-  </div>
-</div>
-<a href="space.html" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:#7c5cff;color:#fff;padding:10px 14px;border-radius:999px;font:700 13px system-ui;text-decoration:none;box-shadow:0 8px 24px #0008">🪐 Space Galaxy</a></body>
-</html>
+<footer>— WITH LOVE &amp; BLESSINGS —</footer>
+<dialog id="dlg"><h3 style="margin:0;color:#0b5d4e">Edit Details</h3>
+<label>Groom</label><input id="f-groom"><label>Bride</label><input id="f-bride">
+<label>Date</label><input id="f-date" type="date"><label>Time</label><input id="f-time" type="time">
+<label>Venue</label><input id="f-venue"><label>Place</label><input id="f-place">
+<div class="row"><button id="save">Save</button><button id="reset" class="ghost">Reset</button><button id="close" class="ghost">Close</button></div>
+<p style="font-size:13px;color:#8a6d2f">Saved on this device only.</p></dialog>
+<script>
+const NS='http://www.w3.org/2000/svg';
+/* gopuram tiers */
+const g=document.getElementById('gopuram');let gy=470;
+const cols=['#0b5d4e','#c96a35','#e9c979','#7a4a8c','#c94f6d','#2b7a9e','#e07b39'];
+for(let i=0;i<7;i++){const w=250-i*26,h=52;const r=document.createElementNS(NS,'rect');
+r.setAttribute('x',215-w/2);r.setAttribute('y',gy-h);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',6);r.setAttribute('fill',cols[i]);g.appendChild(r);
+for(let j=0;j<Math.max(2,7-i);j++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',215-w/2+24+j*(w-48)/Math.max(1,6-i));c.setAttribute('cy',gy-h/2);c.setAttribute('r',9);c.setAttribute('fill','#fdf6e9');c.setAttribute('opacity','.85');g.appendChild(c)}
+gy-=h}
+g.innerHTML+='<rect x="178" y="470" width="74" height="110" rx="30" fill="#5a3319"/><rect x="70" y="580" width="290" height="16" fill="#d9bd7a"/>';
+/* banana trees */
+function banana(x,y,s){const t=document.createElementNS(NS,'g');t.setAttribute('transform',`translate(${x},${y}) scale(${s})`);
+t.innerHTML='<path d="M0 0 Q6-90 0-170" stroke="#2e7d4f" stroke-width="13" fill="none"/>';
+for(let i=0;i<6;i++){const a=-160+i*32;t.innerHTML+=`<path d="M0-170 Q${Math.cos(a*Math.PI/180)*90} ${-170+Math.sin(a*Math.PI/180)*70-30} ${Math.cos(a*Math.PI/180)*140} ${-170+Math.sin(a*Math.PI/180)*70+42}" stroke="#35a05f" stroke-width="17" fill="none" stroke-linecap="round"/>`}
+document.getElementById('bananas').appendChild(t)}
+banana(70,640,1);banana(1135,650,1.05);banana(430,600,.7);
+/* brass lamps */
+function lamp(x,y){const t=document.createElementNS(NS,'g');t.setAttribute('transform',`translate(${x},${y})`);
+t.innerHTML='<path d="M0 0 L7-78 L-7-78Z" fill="#c9a24b"/><ellipse cx="0" cy="-84" rx="26" ry="9" fill="#a87f2e"/><circle cx="0" cy="-102" r="10" fill="#ffb703"/><circle cx="0" cy="-102" r="20" fill="#ffb703" opacity=".25"/><rect x="-20" y="-4" width="40" height="8" rx="4" fill="#a87f2e"/>';
+document.getElementById('lamps').appendChild(t)}
+lamp(350,665);lamp(850,665);lamp(120,690);lamp(1080,690);
+/* garlands + flowers */
+const gar=document.getElementById('garlands');
+for(let s=0;s<3;s++){for(let i=0;i<=16;i++){const c=document.createElementNS(NS,'circle');const x=-150+s*130+i*8.1;c.setAttribute('cx',x);c.setAttribute('cy',-30+Math.sin(i/16*Math.PI)*34);c.setAttribute('r',6);c.setAttribute('fill',i%2?'#ff8a3d':'#ffd166');gar.appendChild(c)}}
+const fl=document.getElementById('flowers');
+for(let i=0;i<90;i++){const c=document.createElementNS(NS,'circle');const side=i%2?1:-1;c.setAttribute('cx',600+side*(330+Math.random()*240));c.setAttribute('cy',500+Math.random()*200);c.setAttribute('r',4+Math.random()*5);c.setAttribute('fill',['#ff8fab','#ffb703','#fff','#e75480','#ff8a3d'][i%5]);fl.appendChild(c)}
+/* chapters */
+const chapters=[
+{n:"Welcome",s:"The Ceremony",x:215,y:640,h:"🪷 Welcome",b:"Vanakkam! The celebration begins at the temple entrance, with lamps lit and flowers showered."},
+{n:"Gopuram",s:"Temple Tower",x:215,y:430,h:"🛕 Gopuram",b:"The seven-tier temple tower watches over the wedding — every tier carved with stories."},
+{n:"Muhurtham",s:"Sacred Vows",x:880,y:300,h:"💍 Muhurtham",b:"The sacred hour: garlands exchanged and the thali tied under the mandapam, with nadaswaram playing."},
+{n:"Venue",s:"Celebration Hall",x:880,y:520,h:"📍 Venue",b:"Join us at the venue shown on the invitation card. Use Edit Details to update it anytime."},
+{n:"Blessings",s:"With Love",x:1030,y:640,h:"❤️ Blessings",b:"Your presence is the gift. Vazhga valamudan — may the couple live long and prosper!"}];
+const pins=document.getElementById('pins');
+chapters.forEach((s,i)=>{const p=document.createElementNS(NS,'g');p.classList.add('pin');
+p.innerHTML=`<rect x="${s.x-58}" y="${s.y-16}" width="116" height="48" rx="10"/><circle cx="${s.x}" cy="${s.y-34}" r="20"/><text class="num" x="${s.x}" y="${s.y-27}" font-size="19">${i+1}</text><text x="${s.x}" y="${s.y+4}" font-size="14">${s.n.toUpperCase()}</text><text x="${s.x}" y="${s.y+21}" font-size="11" fill="#8a6d2f">${s.s}</text>`;
+p.onclick=()=>go(i);pins.appendChild(p)});
+let cur=0;const scene=document.getElementById('scene');let vb=[0,0,1200,720],anim;
+function fly(tx,ty,w){const from=[...vb],to=[tx,ty,w,w*720/1200],t0=performance.now();cancelAnimationFrame(anim);
+(function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);vb=from.map((v,i)=>v+(to[i]-v)*e);scene.setAttribute('viewBox',vb.join(' '));if(k<1)anim=requestAnimationFrame(step)})(t0)}
+function go(i){cur=(i+chapters.length)%chapters.length;const s=chapters[cur];
+document.querySelectorAll('.pin').forEach((p,j)=>p.classList.toggle('active',j===cur));
+document.getElementById('chap').innerHTML=`<h3>${s.h}</h3><p>${s.b}</p>`;
+document.getElementById('now').textContent=`Chapter ${cur+1} of 5 — ${s.n}`;
+fly(Math.max(0,Math.min(1200-820,s.x-410)),Math.max(0,Math.min(720-492,s.y-300)),820)}
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+let lock=0;addEventListener('wheel',e=>{if(Date.now()-lock<1000)return;lock=Date.now();go(cur+(e.deltaY>0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let tx0;addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>50)go(cur+(d<0?1:-1))},{passive:true});
+/* details + countdown (shared key with previous versions) */
+const DEF={groom:'Sreejith',bride:'Nilla',date:'2032-01-14',time:'07:30',venue:'Venue to be announced',place:'Chennai'};
+function load(){try{return {...DEF,...JSON.parse(localStorage.getItem('wedding-details-v1')||'{}')}}catch(e){return {...DEF}}}
+let D=load();
+function render(){document.getElementById('names').innerHTML=`${D.groom.toUpperCase()}<span>&amp;</span>${D.bride.toUpperCase()}`;
+document.getElementById('htitle').innerHTML=`${D.groom.toUpperCase()} &amp; ${D.bride.toUpperCase()}<span>WEDDING</span>`;
+const dt=new Date(D.date+'T'+(D.time||'07:30')+':00+05:30');
+document.getElementById('when').innerHTML=`📅 ${dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})}<br>🕢 ${D.time} onwards<br>📍 ${D.venue}, ${D.place}`;tick()}
+function tick(){const dt=new Date(D.date+'T'+(D.time||'07:30')+':00+05:30');let ms=Math.max(0,dt-Date.now());
+const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+cd.textContent=d;ch.textContent=String(h).padStart(2,'0');cm.textContent=String(m).padStart(2,'0');cs.textContent=String(s).padStart(2,'0')}
+setInterval(tick,1000);
+const dlg=document.getElementById('dlg');
+document.getElementById('edit').onclick=()=>{for(const k of['groom','bride','date','time','venue','place'])document.getElementById('f-'+k).value=D[k];dlg.showModal()};
+document.getElementById('save').onclick=()=>{for(const k of['groom','bride','date','time','venue','place'])D[k]=document.getElementById('f-'+k).value||DEF[k];
+localStorage.setItem('wedding-details-v1',JSON.stringify(D));render();dlg.close()};
+document.getElementById('reset').onclick=()=>{D={...DEF};localStorage.removeItem('wedding-details-v1');render();dlg.close()};
+document.getElementById('close').onclick=()=>dlg.close();
+render();go(0);
+</script></body></html>
