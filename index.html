@@ -17,22 +17,26 @@
 
 <header class="topbar">
   <p class="topbar-names">Sreejith <span aria-hidden="true">&amp;</span> Nilla</p>
-  <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
+  <div class="topbar-actions">
+    <button id="lang-toggle" type="button" aria-pressed="false" title="Tamil / English">தமிழ்</button>
+    <button id="share-invite" type="button">Share</button>
+    <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
+  </div>
 </header>
 
 <nav class="chapter-nav" aria-label="Chapters">
-  <a href="#opening">Opening</a>
-  <a href="#gopuram">Gopuram</a>
-  <a href="#threshold">Threshold</a>
-  <a href="#hall">Hall</a>
-  <a href="#story">Story</a>
-  <a href="#muhurtham">Muhurtham</a>
-  <a href="#celebrations">Celebrations</a>
-  <a href="#venue">Venue</a>
-  <a href="#feast">Feast</a>
-  <a href="#rsvp">RSVP</a>
-  <a href="#blessings">Blessings</a>
-  <a href="#finale">Lamps</a>
+  <a href="#opening" data-en="Opening" data-ta="தொடக்கம்">Opening</a>
+  <a href="#gopuram" data-en="Gopuram" data-ta="கோபுரம்">Gopuram</a>
+  <a href="#threshold" data-en="Threshold" data-ta="வாசல்">Threshold</a>
+  <a href="#hall" data-en="Hall" data-ta="மண்டபம்">Hall</a>
+  <a href="#story" data-en="Story" data-ta="கதை">Story</a>
+  <a href="#muhurtham" data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</a>
+  <a href="#celebrations" data-en="Celebrations" data-ta="கொண்டாட்டங்கள்">Celebrations</a>
+  <a href="#venue" data-en="Venue" data-ta="இடம்">Venue</a>
+  <a href="#feast" data-en="Feast" data-ta="விருந்து">Feast</a>
+  <a href="#rsvp" data-en="RSVP" data-ta="பதில்">RSVP</a>
+  <a href="#blessings" data-en="Blessings" data-ta="வாழ்த்துகள்">Blessings</a>
+  <a href="#finale" data-en="Lamps" data-ta="விளக்குகள்">Lamps</a>
 </nav>
 
 <main>
@@ -43,6 +47,17 @@
       <h1 id="opening-title">Sreejith <span class="amp">&amp;</span> Nilla</h1>
       <p class="date">14 January 2032 &middot; 07:30&ndash;09:00 Asia/Kolkata</p>
       <p class="city">Chennai, Tamil Nadu</p>
+      <div class="countdown-boxes" role="timer" aria-label="Countdown to the muhurtham">
+        <div class="cd-box"><strong id="cd-days">–</strong><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
+        <div class="cd-box"><strong id="cd-hours">–</strong><span data-en="Hours" data-ta="மணி">Hours</span></div>
+        <div class="cd-box"><strong id="cd-mins">–</strong><span data-en="Minutes" data-ta="நிமிடங்கள்">Minutes</span></div>
+        <div class="cd-box"><strong id="cd-secs">–</strong><span data-en="Seconds" data-ta="வினாடிகள்">Seconds</span></div>
+      </div>
+      <p class="share-row">
+        <button id="copy-link" class="button" type="button" data-en="Copy invite link" data-ta="அழைப்பு இணைப்பை நகலெடு">Copy invite link</button>
+        <a id="wa-share" class="button" target="_blank" rel="noopener" href="https://wa.me/?text=Sreejith%20%26%20Nilla%20wedding%20showcase%20%E2%80%94%2014%20January%202032%3A%20https%3A%2F%2Fsreejithsureshkumar7-sketch.github.io%2Fsreejith-nilla-wedding-showcase%2F" data-en="Share on WhatsApp" data-ta="WhatsApp-இல் பகிர்">Share on WhatsApp</a>
+      </p>
+      <p id="share-status" class="note" aria-live="polite" hidden></p>
       <p>Two families, one temple walk. Scroll down and travel with us &mdash; from sky lanterns at dawn, through the gopuram and pillared hall, to a thousand lamps at night.</p>
       <figure>
         <img src="screenshots/lantern-opening.png" alt="Paper lanterns lift through clouds above the invitation title." loading="eager">
@@ -139,7 +154,7 @@
   <section id="story" class="chapter" aria-labelledby="story-title">
     <div class="card">
       <p class="eyebrow">Chapter 5 &middot; Our Story</p>
-      <h2 id="story-title">Our Story</h2>
+      <h2 id="story-title" data-en="Our Story" data-ta="எங்கள் கதை">Our Story</h2>
       <p class="note">Placeholder story: the moments below are generic, because no story details were supplied. They will be replaced with the couple&rsquo;s own moments.</p>
       <ol class="moments">
         <li><button class="moment-btn" type="button" data-index="0"><strong>First meeting</strong><span>A chance meeting, a shared smile.</span></button></li>
@@ -168,7 +183,7 @@
   <section id="muhurtham" class="chapter" aria-labelledby="muhurtham-title">
     <div class="card">
       <p class="eyebrow">Chapter 6 &middot; Dusk</p>
-      <h2 id="muhurtham-title">Muhurtham</h2>
+      <h2 id="muhurtham-title" data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</h2>
       <p>At dusk, the five-wick brass kuthuvilakku stands at the centre of the courtyard. Tap each wick to light it &mdash; each flame reveals one detail of the day.</p>
       <figure>
         <img src="screenshots/muhurtham.png" alt="A lit kuthuvilakku below five date medallions at dusk." loading="lazy">
@@ -202,7 +217,7 @@
   <section id="celebrations" class="chapter" aria-labelledby="celebrations-title">
     <div class="card">
       <p class="eyebrow">Chapter 7 &middot; Night</p>
-      <h2 id="celebrations-title">The Celebrations</h2>
+      <h2 id="celebrations-title" data-en="The Celebrations" data-ta="கொண்டாட்டங்கள்">The Celebrations</h2>
       <p>Five celebrations, five cards. Tap a card to flip it and see the venue, dress code and silk colours. <span class="note">Schedules and venues below are placeholders.</span></p>
       <figure>
         <img src="screenshots/celebrations.png" alt="Five photo-led celebration cards in the night courtyard." loading="lazy">
@@ -236,7 +251,7 @@
   <section id="venue" class="chapter" aria-labelledby="venue-title">
     <div class="card">
       <p class="eyebrow">Chapter 8 &middot; The Venue</p>
-      <h2 id="venue-title">The Venue</h2>
+      <h2 id="venue-title" data-en="The Venue" data-ta="திருமண இடம்">The Venue</h2>
       <figure>
         <img src="screenshots/venue.png" alt="A miniature temple diorama beside the venue directions card." loading="lazy">
       </figure>
@@ -245,9 +260,11 @@
         <p><strong>Temple / mandapam name:</strong> <em>[to be announced]</em></p>
         <p><strong>Address:</strong> <em>[no venue address was supplied &mdash; placeholder]</em></p>
         <p><strong>City:</strong> Chennai, Tamil Nadu</p>
-        <p>Map, phone and WhatsApp links are placeholders too &mdash; they will be added once the venue is confirmed.</p>
+        <p>Exact venue is a placeholder to be announced. The map link opens Chennai, Tamil Nadu (the existing city) until the venue is confirmed.</p>
         <p>
-          <button class="button" type="button" disabled title="Placeholder — no map link yet">Directions (coming soon)</button>
+          <a class="button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chennai%2C%20Tamil%20Nadu" data-en="Open in Maps (Chennai)" data-ta="வரைபடத்தில் திற (சென்னை)">Open in Maps (Chennai)</a>
+          <a class="button" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sreejith%20%26%20Nilla%20Wedding&amp;dates=20320114T020000Z/20320114T033000Z&amp;details=Sreejith%20and%20Nilla%20wedding%20muhurtham%2C%20Chennai.&amp;location=Chennai%2C%20Tamil%20Nadu" data-en="Add to Calendar" data-ta="நாட்காட்டியில் சேர்">Add to Calendar</a>
+          <button class="button js-ics" type="button" data-en="Download .ics" data-ta=".ics பதிவிறக்கு">Download .ics</button>
         </p>
         <details>
           <summary>Travel notes</summary>
@@ -266,7 +283,7 @@
   <section id="feast" class="chapter" aria-labelledby="feast-title">
     <div class="card">
       <p class="eyebrow">Chapter 9 &middot; The Feast</p>
-      <h2 id="feast-title">The Feast</h2>
+      <h2 id="feast-title" data-en="The Feast" data-ta="விருந்து">The Feast</h2>
       <p class="note">Sample menu &mdash; placeholder. No menu was supplied, so this is a generic Tamil wedding leaf, in serving order.</p>
       <figure>
         <img src="screenshots/feast.png" alt="An overhead view of a banana leaf filled with dishes." loading="lazy">
@@ -286,7 +303,7 @@
   <section id="rsvp" class="chapter" aria-labelledby="rsvp-title">
     <div class="card">
       <p class="eyebrow">Chapter 10 &middot; Your Reply</p>
-      <h2 id="rsvp-title">Your Reply (RSVP)</h2>
+      <h2 id="rsvp-title" data-en="Your Reply (RSVP)" data-ta="உங்கள் பதில் (RSVP)">Your Reply (RSVP)</h2>
       <figure>
         <img src="screenshots/rsvp.png" alt="A lamp-lit RSVP shrine with attendance, guest and meal controls." loading="lazy">
       </figure>
@@ -313,9 +330,12 @@
           <label><input type="checkbox" name="events" value="Reception"> Reception</label>
           <label><input type="checkbox" name="events" value="Nalangu"> Nalangu</label>
         </fieldset>
+        <label for="rsvp-message" data-en="Message (optional)" data-ta="செய்தி (விருப்பம்)">Message (optional)</label>
+        <textarea id="rsvp-message" name="message" rows="3" maxlength="300" placeholder="Your wishes..."></textarea>
         <button class="button" type="submit">Seal my reply · பதில் அனுப்புங்கள்</button>
       </form>
-      <p id="rsvp-confirm" aria-live="polite" hidden></p>
+      <div id="rsvp-confirm" class="confirm-card" aria-live="polite" hidden></div>
+      <p><a id="rsvp-wa" class="button" target="_blank" rel="noopener" href="https://wa.me/?text=" hidden data-en="Send reply on WhatsApp" data-ta="WhatsApp-இல் பதில் அனுப்பு">Send reply on WhatsApp</a></p>
     </div>
   </section>
 
@@ -323,7 +343,7 @@
   <section id="blessings" class="chapter" aria-labelledby="blessings-title">
     <div class="card">
       <p class="eyebrow">Chapter 11 &middot; Shower Your Blessings</p>
-      <h2 id="blessings-title">Shower Your Blessings</h2>
+      <h2 id="blessings-title" data-en="Shower Your Blessings" data-ta="வாழ்த்துகளை வழங்குங்கள்">Shower Your Blessings</h2>
       <figure>
         <img src="screenshots/blessings.png" alt="A gold-framed photograph in a shrine above the temple tank." loading="lazy">
       </figure>
@@ -333,11 +353,15 @@
       </div>
       <p>Blessings scattered: <strong id="blessing-count">0</strong></p>
       <form id="blessing-form">
-        <label for="blessing-text">Leave a short blessing</label>
+        <label for="blessing-name" data-en="Your name" data-ta="உங்கள் பெயர்">Your name</label>
+        <input id="blessing-name" name="blessing-name" type="text" maxlength="60" placeholder="Your name">
+        <label for="blessing-text" data-en="Leave a short blessing" data-ta="ஒரு வாழ்த்து எழுதுங்கள்">Leave a short blessing</label>
         <input id="blessing-text" name="blessing" type="text" maxlength="120" placeholder="e.g. Vazhga valamudan!">
         <button class="button" type="submit">Send as a floating lamp</button>
       </form>
       <div id="blessing-lamps" class="blessing-lamps" aria-live="polite"></div>
+      <h3 data-en="Blessings wall" data-ta="வாழ்த்து சுவர்">Blessings wall</h3>
+      <div id="blessing-wall" class="blessing-wall" aria-live="polite"></div>
     </div>
   </section>
 
@@ -345,7 +369,7 @@
   <section id="finale" class="chapter" aria-labelledby="finale-title">
     <div class="card">
       <p class="eyebrow">Chapter 12 &middot; Finale</p>
-      <h2 id="finale-title">A Thousand Lamps</h2>
+      <h2 id="finale-title" data-en="A Thousand Lamps" data-ta="ஆயிரம் விளக்குகள்">A Thousand Lamps</h2>
       <p>Light one small agal deepam, and a wave of flames will travel across the courtyard and the temple tank.</p>
       <p><button id="light-first" class="button" type="button">Light the first lamp · முதல் விளக்கை ஏற்றுங்கள்</button></p>
       <div id="lamp-grid" class="lamp-grid" aria-hidden="true"></div>

@@ -153,6 +153,8 @@
     var s = Math.floor(ms / 1000) % 60;
     countdownEl.textContent = ms === 0 ? 'The muhurtham has arrived!' :
       d + ' days, ' + h + ' hours, ' + m + ' minutes, ' + s + ' seconds to go';
+    var setBox = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = String(v); };
+    setBox('cd-days', d); setBox('cd-hours', h); setBox('cd-mins', m); setBox('cd-secs', s);
   }
   function lightWick(i, btn) {
     if (litWicks.indexOf(i) !== -1) return; // repeated taps cannot over-count
@@ -168,11 +170,12 @@
       setInterval(tickCountdown, 1000);
     }
   }
+  tickCountdown(); setInterval(tickCountdown, 1000);
   $$('.wick-btn').forEach(function (b) {
     b.addEventListener('click', function () { lightWick(Number(b.dataset.wick), b); });
   });
   var icsBtn = $('#ics-btn');
-  if (icsBtn) icsBtn.addEventListener('click', function () {
+  function downloadIcs() {
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sreejith & Nilla//Wedding//EN',
       'BEGIN:VEVENT', 'UID:sreejith-nilla-2032@example', 'DTSTAMP:20261201T000000Z',
       'DTSTART:20320114T020000Z', 'DTEND:20320114T033000Z',
@@ -185,7 +188,9 @@
     a.download = 'sreejith-nilla-wedding.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-  });
+  }
+  if (icsBtn) icsBtn.addEventListener('click', downloadIcs);
+  $$('.js-ics').forEach(function (b) { b.addEventListener('click', downloadIcs); });
 
   /* ---------- Celebrations: flip cards ---------- */
   $$('.flip-card').forEach(function (card) {
@@ -256,15 +261,29 @@
       guests: attending === 'no' ? 0 : Number(data.get('guests') || 1),
       meal: String(data.get('meal') || ''),
       events: attending === 'no' ? [] : data.getAll('events'),
+      message: String(data.get('message') || '').trim(),
       savedAt: new Date().toISOString()
     };
     if (!reply.name) { nameInput.focus(); return; }
     try { window.localStorage.setItem('sreejith-nilla-rsvp', JSON.stringify(reply)); } catch (e) { /* ignore */ }
     if (rsvpConfirm) {
       rsvpConfirm.hidden = false;
-      rsvpConfirm.textContent = attending === 'no'
-        ? 'Thank you, ' + reply.name + ' — we will miss you. Your reply is saved in this browser only.'
-        : 'Thank you, ' + reply.name + '! Your reply for ' + reply.guests + ' guest(s) is saved in this browser only. No server was contacted.';
+      rsvpConfirm.innerHTML = '';
+      var h3 = document.createElement('h3');
+      h3.textContent = attending === 'no' ? 'Reply saved — we will miss you' : 'Reply saved — see you there!';
+      var p = document.createElement('p');
+      p.textContent = reply.name + ' · ' + (attending === 'no' ? 'Not attending' : reply.guests + ' guest(s)') +
+        (reply.events.length ? ' · ' + reply.events.join(', ') : '') +
+        (reply.message ? ' · \u201c' + reply.message + '\u201d' : '') +
+        ' — saved in this browser only, no server was contacted.';
+      rsvpConfirm.appendChild(h3); rsvpConfirm.appendChild(p);
+    }
+    var wa = $('#rsvp-wa');
+    if (wa) {
+      var txt = 'RSVP: ' + reply.name + ' — ' + (attending === 'no' ? 'cannot attend' : 'attending, ' + reply.guests + ' guest(s)') +
+        (reply.message ? '. ' + reply.message : '') + ' (Sreejith & Nilla wedding showcase, 14 January 2032)';
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+      wa.hidden = false;
     }
     chime(784);
   });
@@ -277,7 +296,12 @@
   var blessingCount = 0, blessings = [];
   try {
     blessingCount = Number(window.localStorage.getItem(BLESS_COUNT_KEY) || 0) || 0;
-    blessings = JSON.parse(window.localStorage.getItem(BLESS_KEY) || '[]');
+    blessings = JSON.parse(window.localStorage.getItem(BLESS_KEY) || '[]')
+      .map(function (b) { return typeof b === 'string' ? { name: '', text: b } : b; });
+    if (!blessings.length) blessings = [
+      { name: '', text: 'Vazhga valamudan!' },
+      { name: '', text: 'வாழ்க வளமுடன் — live in abundance!' }
+    ];
   } catch (e) { blessingCount = 0; blessings = []; }
   function renderBlessings() {
     if (blessingCountEl) blessingCountEl.textContent = String(blessingCount);
@@ -285,9 +309,21 @@
     blessingLamps.innerHTML = '';
     blessings.forEach(function (b) {
       var s = document.createElement('span');
-      s.className = 'blessing-lamp'; s.textContent = b;
+      s.className = 'blessing-lamp'; s.textContent = b.text;
       blessingLamps.appendChild(s);
     });
+    var wall = $('#blessing-wall');
+    if (wall) {
+      wall.innerHTML = '';
+      blessings.slice().reverse().forEach(function (b) {
+        var card = document.createElement('article');
+        card.className = 'blessing-card';
+        var msg = document.createElement('p'); msg.textContent = b.text;
+        var who = document.createElement('p'); who.className = 'blessing-who';
+        who.textContent = b.name ? '— ' + b.name : '— A well-wisher';
+        card.appendChild(msg); card.appendChild(who); wall.appendChild(card);
+      });
+    }
   }
   function scatter(x, y) {
     if (!blessingArea) return;
@@ -320,7 +356,8 @@
     var input = $('#blessing-text');
     var text = input ? input.value.trim() : '';
     if (!text) return;
-    blessings.push(text);
+    var nameEl = $('#blessing-name');
+    blessings.push({ name: nameEl ? nameEl.value.trim() : '', text: text });
     try { window.localStorage.setItem(BLESS_KEY, JSON.stringify(blessings)); } catch (e) { /* ignore */ }
     if (input) input.value = '';
     renderBlessings();
@@ -359,6 +396,48 @@
     ev.preventDefault();
     var top = $('#opening');
     if (top) top.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+
+
+  /* ---------- Tamil / English toggle + share invite ---------- */
+  var LIVE_URL = 'https://sreejithsureshkumar7-sketch.github.io/sreejith-nilla-wedding-showcase/';
+  var lang = 'en';
+  try { lang = window.localStorage.getItem('sreejith-nilla-lang') || 'en'; } catch (e) { /* ignore */ }
+  var langBtn = $('#lang-toggle');
+  function applyLang() {
+    $$('[data-en]').forEach(function (el) {
+      el.textContent = lang === 'ta' ? el.getAttribute('data-ta') : el.getAttribute('data-en');
+    });
+    document.documentElement.lang = lang === 'ta' ? 'ta' : 'en';
+    if (langBtn) {
+      langBtn.textContent = lang === 'ta' ? 'English' : 'தமிழ்';
+      langBtn.setAttribute('aria-pressed', String(lang === 'ta'));
+    }
+    try { window.localStorage.setItem('sreejith-nilla-lang', lang); } catch (e) { /* ignore */ }
+  }
+  if (langBtn) langBtn.addEventListener('click', function () {
+    lang = lang === 'ta' ? 'en' : 'ta'; applyLang(); chime(659);
+  });
+  applyLang();
+  function shareStatus(msg) {
+    var el = $('#share-status');
+    if (el) { el.hidden = false; el.textContent = msg; }
+  }
+  function copyInvite() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LIVE_URL).then(function () {
+        shareStatus('Invite link copied: ' + LIVE_URL);
+      }, function () { shareStatus(LIVE_URL); });
+    } else { shareStatus(LIVE_URL); }
+  }
+  var copyBtn = $('#copy-link');
+  if (copyBtn) copyBtn.addEventListener('click', copyInvite);
+  var shareBtn = $('#share-invite');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: 'Sreejith & Nilla — Wedding Showcase', text: 'Sreejith & Nilla wedding showcase — 14 January 2032, Chennai', url: LIVE_URL })
+        .catch(function () { /* user cancelled */ });
+    } else { copyInvite(); var hero = $('#opening'); if (hero) hero.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }); }
   });
 
   /* ---------- Scroll: kolam + camera progress ---------- */
