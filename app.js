@@ -788,7 +788,7 @@
 /* ===== 2026-12-24g travel zoom/pan across image backdrop ===== */
 (function(){
   var img=document.getElementById('image-backdrop-img'); if(!img) return;
-  var focal={opening:[0,0,1.02],gopuram:[-6,-2,1.22],threshold:[-4,3,1.3],hall:[7,-2,1.24],story:[3,0,1.18],muhurtham:[-5,4,1.28],celebrations:[8,0,1.26],venue:[7,3,1.3],feast:[9,4,1.32],rsvp:[6,5,1.3],blessings:[9,5,1.34],finale:[0,5,1.36]};
+  var focal={opening:[0,0,1.02],gopuram:[7,1,1.15],threshold:[6,-2,1.13],hall:[-7,1,1.14],story:[5,-1,1.1],muhurtham:[7,-3,1.13],celebrations:[-8,0,1.14],venue:[-7,-2,1.13],feast:[-8,-3,1.15],rsvp:[-6,-3,1.12],blessings:[-8,-4,1.15],finale:[0,-3,1.08]};
   var lookX=0,lookY=0,cur='opening';
   function apply(){var f=focal[cur]||focal.opening;
     img.style.transform='translate('+(f[0]+lookX)+'%,'+(f[1]+lookY)+'%) scale('+f[2]+')';}
