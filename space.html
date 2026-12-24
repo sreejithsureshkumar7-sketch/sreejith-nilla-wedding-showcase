@@ -159,7 +159,7 @@ document.getElementById('now').textContent="Now: "+s.name+" · "+(idx+1)+" / 8";
 [...signs.children].forEach((b,i)=>b.className=i===idx?"on":"");
 document.getElementById('card').style.display=idx===0?'block':'none';
 const ch=document.getElementById('chapter');ch.style.display=idx===0?'none':'block';
-document.getElementById('cht').textContent=(idx+1)+" · "+chapters[idx].icon+" "+chapters[idx].name;
+document.getElementById('cht').textContent='Star Log '+(idx+1)+' · '+chapters[idx].icon+' '+chapters[idx].name;
 document.getElementById('chd').textContent=chapters[idx].desc;drawMap();}
 document.getElementById('begin').onclick=()=>go(1);
 document.getElementById('next').onclick=()=>go(idx+1);
