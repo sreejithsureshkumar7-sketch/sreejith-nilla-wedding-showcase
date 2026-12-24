@@ -176,11 +176,13 @@
   });
   var icsBtn = $('#ics-btn');
   function downloadIcs() {
+    var det = window.__weddingDetails || {groom:'Sreejith',bride:'Nilla',place:'Chennai, Tamil Nadu',venue:''};
+    function icsStamp(addMin){var t=new Date(WEDDING.getTime()+addMin*60000);return t.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sreejith & Nilla//Wedding//EN',
       'BEGIN:VEVENT', 'UID:sreejith-nilla-2032@example', 'DTSTAMP:20261201T000000Z',
-      'DTSTART:20320114T020000Z', 'DTEND:20320114T033000Z',
-      'SUMMARY:Sreejith & Nilla Wedding', 'LOCATION:Chennai\\, Tamil Nadu',
-      'DESCRIPTION:Sreejith and Nilla wedding muhurtham, Chennai.',
+      'DTSTART:'+icsStamp(0), 'DTEND:'+icsStamp(90),
+      'SUMMARY:'+det.groom+' & '+det.bride+' Wedding', 'LOCATION:'+(det.venue||det.place).replace(/,/g,'\\\\,'),
+      'DESCRIPTION:'+det.groom+' and '+det.bride+' wedding muhurtham, '+det.place+'.',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     var blob = new Blob([ics], { type: 'text/calendar' });
     var a = document.createElement('a');
@@ -435,7 +437,7 @@
   var shareBtn = $('#share-invite');
   if (shareBtn) shareBtn.addEventListener('click', function () {
     if (navigator.share) {
-      navigator.share({ title: 'Sreejith & Nilla — Wedding Showcase', text: 'Sreejith & Nilla wedding showcase — 14 January 2032, Chennai', url: LIVE_URL })
+      navigator.share({ title: (window.__weddingDetails ? window.__weddingDetails.groom+' & '+window.__weddingDetails.bride+' — Wedding Showcase' : 'Sreejith & Nilla — Wedding Showcase'), text: (window.__shareText || 'Sreejith & Nilla wedding showcase — 14 January 2032, Chennai'), url: LIVE_URL })
         .catch(function () { /* user cancelled */ });
     } else { copyInvite(); var hero = $('#opening'); if (hero) hero.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }); }
   });
@@ -639,7 +641,7 @@
         camLook.lerp(new THREE.Vector3(pose.l[0], pose.l[1], pose.l[2]), 0.06);
       }
       camera.position.copy(camPos);
-      camera.lookAt(camLook);
+      var lookTarget=camLook.clone();lookTarget.x+=(window.__lookYaw||0)*12;lookTarget.y+=(window.__lookPitch||0)*6;camera.lookAt(lookTarget);
       applyLighting(t);
       if (!reducedMotion) {
         var sec = now * 0.001;
@@ -677,4 +679,108 @@
     // CDN / WebGL unavailable: leave the flat page background as the backdrop.
     if (canvas) canvas.style.display = 'none';
   });
+
+  /* ---------- Editable details + travel HUD (2026-12-24 redesign) ---------- */
+  var DEFAULTS={groom:'Sreejith',bride:'Nilla',date:'2032-01-14',day:'',time:'07:30',venue:'',place:'Chennai, Tamil Nadu'};
+  var details=Object.assign({},DEFAULTS);
+  try{var savedD=JSON.parse(localStorage.getItem('wedding-details-v1')||'null');if(savedD)details=Object.assign({},DEFAULTS,savedD);}catch(e){}
+  function fmtDate(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+  function autoDay(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?'':d.toLocaleDateString('en-GB',{weekday:'long'});}
+  function applyDetails(){
+    window.__weddingDetails=details;
+    WEDDING=new Date(details.date+'T'+(details.time||'07:30')+':00+05:30');
+    var names=details.groom+' & '+details.bride, day=details.day||autoDay(details.date);
+    document.title=names+' — A Tamil Wedding in 3D';
+    var set=function(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;};
+    set('topbar-names',names);
+    var h1=document.getElementById('opening-title'); if(h1)h1.innerHTML='';
+    if(h1){h1.appendChild(document.createTextNode(details.groom+' '));var sp=document.createElement('span');sp.className='amp';sp.textContent='&';h1.appendChild(sp);h1.appendChild(document.createTextNode(' '+details.bride));}
+    set('hero-date',day+', '+fmtDate(details.date)+' · '+(details.time||'07:30')+' Asia/Kolkata');
+    set('hero-city',(details.venue?details.venue+' · ':'')+details.place);
+    set('venue-name',details.venue||'[to be announced]');
+    set('venue-city',details.place);
+    set('med-date',day+', '+fmtDate(details.date)); set('med-city',details.place);
+    set('closing-line',''); var cl=document.getElementById('closing-line');
+    if(cl)cl.innerHTML=names.replace(/</g,'&lt;')+'<br><span class="tamil">வாழ்க வளமுடன் — Vazhga valamudan!</span><br>'+fmtDate(details.date)+' · '+details.place.replace(/</g,'&lt;');
+    set('footer-line',names+' · '+fmtDate(details.date)+' · '+details.place+' · Showcase build, not a real invitation yet.');
+    var maps=document.getElementById('maps-link');
+    if(maps){maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((details.venue?details.venue+', ':'')+details.place);
+      maps.setAttribute('data-en','Open in Maps'); if(lang!=='ta')maps.textContent='Open in Maps';}
+    var stamp=function(add){return new Date(WEDDING.getTime()+add*60000).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');};
+    var gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(names+' Wedding')+
+      '&dates='+stamp(0)+'/'+stamp(90)+'&details='+encodeURIComponent(names+' wedding muhurtham, '+details.place+'.')+
+      '&location='+encodeURIComponent((details.venue?details.venue+', ':'')+details.place);
+    $$('a[href*="calendar.google.com"]').forEach(function(el){el.href=gcal;});
+    window.__shareText=names+' wedding showcase — '+day+', '+fmtDate(details.date)+', '+details.place;
+    var wa=document.getElementById('wa-share');
+    if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(window.__shareText+': '+LIVE_URL);
+    if(typeof tickCountdown==='function')tickCountdown();
+  }
+  var editPanel=document.getElementById('edit-panel');
+  function fillEdit(){var v=function(id,val){var el=document.getElementById(id);if(el)el.value=val||'';};
+    v('ed-groom',details.groom);v('ed-bride',details.bride);v('ed-date',details.date);
+    v('ed-day',details.day);v('ed-time',details.time);v('ed-venue',details.venue);v('ed-place',details.place);}
+  var editBtn=document.getElementById('edit-details-btn');
+  if(editBtn)editBtn.addEventListener('click',function(){fillEdit();editPanel.hidden=false;var f=document.getElementById('ed-groom');if(f)f.focus();});
+  var edClose=document.getElementById('ed-close');
+  if(edClose)edClose.addEventListener('click',function(){editPanel.hidden=true;});
+  if(editPanel)editPanel.addEventListener('click',function(ev){if(ev.target===editPanel)editPanel.hidden=true;});
+  var edDate=document.getElementById('ed-date'),edDay=document.getElementById('ed-day');
+  if(edDate)edDate.addEventListener('change',function(){if(edDay&&!edDay.value)edDay.placeholder='Auto: '+autoDay(edDate.value);});
+  var edSave=document.getElementById('ed-save');
+  if(edSave)edSave.addEventListener('click',function(){
+    var g=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+    details={groom:g('ed-groom')||DEFAULTS.groom,bride:g('ed-bride')||DEFAULTS.bride,
+      date:g('ed-date')||DEFAULTS.date,day:g('ed-day'),time:g('ed-time')||'07:30',
+      venue:g('ed-venue'),place:g('ed-place')||DEFAULTS.place};
+    try{localStorage.setItem('wedding-details-v1',JSON.stringify(details));}catch(e){}
+    applyDetails();
+    var st=document.getElementById('ed-status');if(st)st.textContent='Saved ✓ Page updated.';
+    setTimeout(function(){editPanel.hidden=true;},600);
+  });
+  var edReset=document.getElementById('ed-reset');
+  if(edReset)edReset.addEventListener('click',function(){
+    details=Object.assign({},DEFAULTS);
+    try{localStorage.removeItem('wedding-details-v1');}catch(e){}
+    fillEdit();applyDetails();
+    var st=document.getElementById('ed-status');if(st)st.textContent='Reset to default ✓';
+  });
+  applyDetails();
+
+  /* Travel: prev/next chapters, minimap dot, drag to look */
+  var chapters=$$('.chapter');
+  function currentChapter(){var mid=window.scrollY+window.innerHeight/2,idx=0;
+    chapters.forEach(function(s,i){if(s.offsetTop<=mid)idx=i;});return idx;}
+  function goChapter(i){i=Math.max(0,Math.min(chapters.length-1,i));
+    chapters[i].scrollIntoView({behavior:reducedMotion?'auto':'smooth'});}
+  var prevBtn=document.getElementById('travel-prev'),nextBtn=document.getElementById('travel-next');
+  if(prevBtn)prevBtn.addEventListener('click',function(){goChapter(currentChapter()-1);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){goChapter(currentChapter()+1);});
+  var dot=document.getElementById('minimap-dot'),status=document.getElementById('travel-status');
+  var mainStops=['opening','gopuram','hall','muhurtham','venue','feast','rsvp','blessings'];
+  function updateHud(){
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var p=Math.max(0,Math.min(1,window.scrollY/max));
+    if(dot)dot.style.left=(p*100)+'%';
+    var idx=currentChapter(),id=chapters[idx]?chapters[idx].id:'';
+    var label=id?id.charAt(0).toUpperCase()+id.slice(1):'';
+    if(status)status.textContent=label+' · scroll to travel · drag to look';
+    $$('#minimap-labels span').forEach(function(s,i){s.classList.toggle('here',mainStops[i]===id);});
+    if(prevBtn)prevBtn.disabled=idx===0;
+    if(nextBtn)nextBtn.disabled=idx===chapters.length-1;
+  }
+  window.addEventListener('scroll',updateHud,{passive:true});
+  window.addEventListener('resize',updateHud);updateHud();
+  window.__lookYaw=0;window.__lookPitch=0;
+  var dragging=false,lastX=0,lastY=0;
+  document.addEventListener('pointerdown',function(ev){
+    if(ev.target.closest('a,button,input,select,textarea,label,dialog,#edit-panel,#travel-hud,.card'))return;
+    dragging=true;lastX=ev.clientX;lastY=ev.clientY;});
+  document.addEventListener('pointermove',function(ev){
+    if(!dragging)return;
+    window.__lookYaw=Math.max(-1,Math.min(1,window.__lookYaw+(ev.clientX-lastX)/300));
+    window.__lookPitch=Math.max(-0.6,Math.min(0.6,window.__lookPitch-(ev.clientY-lastY)/400));
+    lastX=ev.clientX;lastY=ev.clientY;});
+  ['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){dragging=false;});});
+
 })();

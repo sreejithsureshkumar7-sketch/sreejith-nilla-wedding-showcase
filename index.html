@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sreejith &amp; Nilla — A Tamil Wedding in 3D</title>
 <meta name="description" content="A static 3D Tamil wedding invitation for Sreejith & Nilla — 14 January 2032, 07:30–09:00, Chennai. A showcase build.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224c">
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
 </script>
+<style>/* critical countdown: styled even if cached stylesheet is stale */
+.countdown-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:16px auto}
+.cd-box{background:linear-gradient(160deg,#0b3d2e,#06231b);color:#f3dfba;border:2px solid #c99700;border-radius:12px;padding:12px 4px;text-align:center}
+.cd-box strong{display:block;font-size:clamp(22px,6vw,34px);line-height:1.1;color:#e8b64c}
+.cd-box span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#ead9c2}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#opening">Skip to the invitation</a>
@@ -16,10 +22,11 @@
 <div class="sky-fallback" aria-hidden="true"></div>
 
 <header class="topbar">
-  <p class="topbar-names">Sreejith <span aria-hidden="true">&amp;</span> Nilla</p>
+  <p class="topbar-names" id="topbar-names">Sreejith <span aria-hidden="true">&amp;</span> Nilla</p>
   <div class="topbar-actions">
     <button id="lang-toggle" type="button" aria-pressed="false" title="Tamil / English">தமிழ்</button>
     <button id="share-invite" type="button">Share</button>
+    <button id="edit-details-btn" type="button">✎ Edit Details</button>
     <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
   </div>
 </header>
@@ -45,8 +52,8 @@
     <div class="card hero">
       <p class="eyebrow">A Tamil wedding invitation &middot; Vanakkam, welcome</p>
       <h1 id="opening-title">Sreejith <span class="amp">&amp;</span> Nilla</h1>
-      <p class="date">14 January 2032 &middot; 07:30&ndash;09:00 Asia/Kolkata</p>
-      <p class="city">Chennai, Tamil Nadu</p>
+      <p class="date" id="hero-date">14 January 2032 &middot; 07:30&ndash;09:00 Asia/Kolkata</p>
+      <p class="city" id="hero-city">Chennai, Tamil Nadu</p>
       <div class="countdown-boxes" role="timer" aria-label="Countdown to the muhurtham">
         <div class="cd-box"><strong id="cd-days">–</strong><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
         <div class="cd-box"><strong id="cd-hours">–</strong><span data-en="Hours" data-ta="மணி">Hours</span></div>
@@ -196,9 +203,9 @@
         <button class="wick-btn" type="button" data-wick="4" aria-pressed="false">Wick 5<span class="flame" aria-hidden="true"></span></button>
       </div>
       <ul class="medallions">
-        <li class="medallion" data-medallion="0" hidden><strong>Date</strong> &mdash; Wednesday, 14 January 2032</li>
+        <li class="medallion" data-medallion="0" hidden><strong>Date</strong> &mdash; <span id="med-date">Wednesday, 14 January 2032</span></li>
         <li class="medallion" data-medallion="1" hidden><strong>Time</strong> &mdash; 07:30&ndash;09:00 Asia/Kolkata</li>
-        <li class="medallion" data-medallion="2" hidden><strong>City</strong> &mdash; Chennai, Tamil Nadu</li>
+        <li class="medallion" data-medallion="2" hidden><strong>City</strong> &mdash; <span id="med-city">Chennai, Tamil Nadu</span></li>
         <li class="medallion" data-medallion="3" hidden><strong>Couple</strong> &mdash; Sreejith &amp; Nilla</li>
         <li class="medallion" data-medallion="4" hidden><strong>Venue</strong> &mdash; <em>[venue: placeholder &mdash; to be announced]</em></li>
       </ul>
@@ -257,12 +264,12 @@
       </figure>
       <article class="venue-card">
         <h3>Venue <span class="note">&mdash; placeholder</span></h3>
-        <p><strong>Temple / mandapam name:</strong> <em>[to be announced]</em></p>
+        <p><strong>Temple / mandapam name:</strong> <em id="venue-name">[to be announced]</em></p>
         <p><strong>Address:</strong> <em>[no venue address was supplied &mdash; placeholder]</em></p>
-        <p><strong>City:</strong> Chennai, Tamil Nadu</p>
+        <p><strong>City:</strong> <span id="venue-city">Chennai, Tamil Nadu</span></p>
         <p>Exact venue is a placeholder to be announced. The map link opens Chennai, Tamil Nadu (the existing city) until the venue is confirmed.</p>
         <p>
-          <a class="button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chennai%2C%20Tamil%20Nadu" data-en="Open in Maps (Chennai)" data-ta="வரைபடத்தில் திற (சென்னை)">Open in Maps (Chennai)</a>
+          <a class="button" target="_blank" rel="noopener" id="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chennai%2C%20Tamil%20Nadu" data-en="Open in Maps" data-ta="வரைபடத்தில் திற (சென்னை)">Open in Maps (Chennai)</a>
           <a class="button" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sreejith%20%26%20Nilla%20Wedding&amp;dates=20320114T020000Z/20320114T033000Z&amp;details=Sreejith%20and%20Nilla%20wedding%20muhurtham%2C%20Chennai.&amp;location=Chennai%2C%20Tamil%20Nadu" data-en="Add to Calendar" data-ta="நாட்காட்டியில் சேர்">Add to Calendar</a>
           <button class="button js-ics" type="button" data-en="Download .ics" data-ta=".ics பதிவிறக்கு">Download .ics</button>
         </p>
@@ -374,7 +381,7 @@
       <p><button id="light-first" class="button" type="button">Light the first lamp · முதல் விளக்கை ஏற்றுங்கள்</button></p>
       <div id="lamp-grid" class="lamp-grid" aria-hidden="true"></div>
       <p id="finale-message" aria-live="polite"></p>
-      <p class="closing">Sreejith &amp; Nilla<br><span class="tamil">வாழ்க வளமுடன் &mdash; Vazhga valamudan!</span><br>14 January 2032 &middot; Chennai</p>
+      <p class="closing" id="closing-line">Sreejith &amp; Nilla<br><span class="tamil">வாழ்க வளமுடன் &mdash; Vazhga valamudan!</span><br>14 January 2032 &middot; Chennai</p>
       <p><a class="button" href="#opening" id="back-top">Return to the beginning &uarr;</a></p>
       <p class="note">Showcase build &mdash; static site, procedural 3D from Three.js primitives, no external 3D models, no server. Family, venue and menu details are placeholders until confirmed.</p>
     </div>
@@ -382,9 +389,47 @@
 </main>
 
 <footer>
-  <p>Sreejith &amp; Nilla &middot; 14 January 2032 &middot; Chennai &middot; Showcase build, not a real invitation yet.</p>
+  <p id="footer-line">Sreejith &amp; Nilla &middot; 14 January 2032 &middot; Chennai &middot; Showcase build, not a real invitation yet.</p>
 </footer>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261224c"></script>
+<script>/* fill countdown immediately, independent of app.js cache */
+(function(){function t(){var ms=Math.max(0,(function(){try{var d=JSON.parse(localStorage.getItem('wedding-details-v1')||'null');if(d&&d.date)return new Date(d.date+'T'+(d.time||'07:30')+':00+05:30');}catch(e){}return new Date('2032-01-14T07:30:00+05:30');})().getTime()-Date.now());
+var v=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
+['cd-days','cd-hours','cd-mins','cd-secs'].forEach(function(id,i){var e=document.getElementById(id);if(e)e.textContent=String(v[i]);});}
+t();setInterval(t,1000);})();
+</script>
+
+<!-- Travel HUD: prev/next, minimap progress, drag-look hint -->
+<div id="travel-hud" aria-label="Travel controls">
+  <button id="travel-prev" type="button" aria-label="Previous chapter">◀ Prev</button>
+  <div id="minimap" aria-label="Journey progress">
+    <div id="minimap-track"><span id="minimap-dot"></span></div>
+    <div id="minimap-labels"><span>Opening</span><span>Gopuram</span><span>Hall</span><span>Muhurtham</span><span>Venue</span><span>Feast</span><span>RSVP</span><span>Blessings</span></div>
+    <p id="travel-status">Opening · scroll to travel · drag to look</p>
+  </div>
+  <button id="travel-next" type="button" aria-label="Next chapter">Next ▶</button>
+</div>
+
+<!-- Edit Details panel: change anytime, saved in this browser -->
+<div id="edit-panel" hidden role="dialog" aria-modal="true" aria-labelledby="edit-title">
+  <div class="edit-card">
+    <h2 id="edit-title">Edit Details</h2>
+    <p class="note">Change anytime. Saved in this browser only — hero, countdown, venue, calendar and share text update immediately.</p>
+    <label>Groom name <input id="ed-groom" type="text" autocomplete="off"></label>
+    <label>Bride name <input id="ed-bride" type="text" autocomplete="off"></label>
+    <label>Date <input id="ed-date" type="date"></label>
+    <label>Day (leave blank = auto from date) <input id="ed-day" type="text" placeholder="Auto" autocomplete="off"></label>
+    <label>Time <input id="ed-time" type="time"></label>
+    <label>Venue <input id="ed-venue" type="text" placeholder="[to be announced]" autocomplete="off"></label>
+    <label>Place <input id="ed-place" type="text" autocomplete="off"></label>
+    <div class="edit-actions">
+      <button id="ed-save" class="button" type="button">Save</button>
+      <button id="ed-reset" class="button" type="button">Reset to default</button>
+      <button id="ed-close" class="button" type="button">Close</button>
+    </div>
+    <p id="ed-status" aria-live="polite"></p>
+  </div>
+</div>
 </body>
 </html>

@@ -195,3 +195,30 @@ form textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:var(--ra
 .blessing-card p{margin:0}
 .blessing-who{margin-top:8px!important;font-size:14px;font-weight:700;color:#8c2b39}
 @media (max-width:480px){.countdown-boxes{gap:6px}.topbar{flex-wrap:wrap}.chapter-nav{top:auto}}
+
+/* ===== 2026-12-24 redesign: emerald + antique gold temple, travel HUD, edit panel ===== */
+:root{--bg:#04150f;--surface:#0a2e22;--surface-2:#0f3d2c;--border:#8a6d2f;--text:#fdf6e0;--muted:#e6d9b8;--primary:#0b6b4a;--primary-hover:#0d8560;--accent:#e8b64c}
+.topbar,.chapter-nav{background:rgba(4,21,15,.96)}
+.card{background:linear-gradient(165deg,rgba(10,46,34,.97),rgba(6,35,27,.97));border:1px solid var(--accent);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+h1{color:var(--accent);font-family:Georgia,'Times New Roman',serif}
+.button{background:linear-gradient(160deg,#c99700,#e8b64c);color:#1c1405;border-color:#c99700}
+.button:hover{background:#e8b64c;border-color:#e8b64c}
+#edit-details-btn,#lang-toggle,#share-invite{min-height:44px;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}
+.topbar-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#travel-hud{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:15;display:flex;align-items:center;gap:10px;background:rgba(4,21,15,.92);border:1px solid var(--accent);border-radius:14px;padding:8px 12px;max-width:96vw}
+#travel-hud button{min-height:44px;background:var(--surface-2);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+#travel-hud button:disabled{opacity:.4;cursor:not-allowed}
+#minimap{min-width:min(420px,52vw)}
+#minimap-track{position:relative;height:6px;background:#134734;border-radius:3px;margin:4px 0}
+#minimap-dot{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #fff6e5;transform:translate(-50%,-50%);transition:left .2s}
+#minimap-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);gap:2px}
+#minimap-labels span.here{color:var(--accent);font-weight:800}
+#travel-status{margin:2px 0 0;font-size:11px;color:var(--muted);text-align:center}
+body{padding-bottom:96px}
+#edit-panel{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#edit-panel[hidden]{display:none}
+.edit-card{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.edit-card label{display:block;margin:12px 0;font-weight:700;color:var(--muted)}
+.edit-card input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);font:inherit}
+.edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media (max-width:560px){#minimap-labels{display:none}#minimap{min-width:38vw}.topbar-names{font-size:14px}}
