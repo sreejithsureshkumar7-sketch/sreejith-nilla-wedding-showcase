@@ -784,3 +784,29 @@
   ['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){dragging=false;});});
 
 })();
+
+/* ===== 2026-12-24g travel zoom/pan across image backdrop ===== */
+(function(){
+  var img=document.getElementById('image-backdrop-img'); if(!img) return;
+  var focal={opening:[0,0,1.02],gopuram:[-6,-2,1.22],threshold:[-4,3,1.3],hall:[7,-2,1.24],story:[3,0,1.18],muhurtham:[-5,4,1.28],celebrations:[8,0,1.26],venue:[7,3,1.3],feast:[9,4,1.32],rsvp:[6,5,1.3],blessings:[9,5,1.34],finale:[0,5,1.36]};
+  var lookX=0,lookY=0,cur='opening';
+  function apply(){var f=focal[cur]||focal.opening;
+    img.style.transform='translate('+(f[0]+lookX)+'%,'+(f[1]+lookY)+'%) scale('+f[2]+')';}
+  function update(){var mid=window.scrollY+window.innerHeight/2,id='opening';
+    document.querySelectorAll('main .chapter').forEach(function(s){if(s.offsetTop<=mid)id=s.id;});
+    if(id!==cur){cur=id;apply();}}
+  window.addEventListener('scroll',update,{passive:true}); update(); apply();
+  var drag=false,lx=0,ly=0;
+  document.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a,button,input,select,textarea,label,dialog,#edit-panel,#travel-hud,.card'))return;
+    drag=true;lx=e.clientX;ly=e.clientY;});
+  document.addEventListener('pointermove',function(e){if(!drag)return;
+    lookX=Math.max(-3,Math.min(3,lookX+(e.clientX-lx)/220));
+    lookY=Math.max(-2,Math.min(2,lookY+(e.clientY-ly)/220));lx=e.clientX;ly=e.clientY;apply();});
+  ['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){drag=false;});});
+  /* hero venue follows Edit Details */
+  function syncVenue(){try{var d=JSON.parse(localStorage.getItem('wedding-details-v1')||'null');
+    var el=document.getElementById('hero-venue');
+    if(el&&d&&d.venue)el.textContent=d.venue;}catch(e){}}
+  syncVenue(); document.addEventListener('click',function(){setTimeout(syncVenue,60);});
+})();
