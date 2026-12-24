@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sreejith &amp; Nilla — A Tamil Wedding in 3D</title>
 <meta name="description" content="A static 3D Tamil wedding invitation for Sreejith & Nilla — 14 January 2032, 07:30–09:00, Chennai. A showcase build.">
-<link rel="stylesheet" href="styles.css?v=20261224d">
+<link rel="stylesheet" href="styles.css?v=20261224e">
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
 </script>
 <style>/* critical countdown: styled even if cached stylesheet is stale */
 .countdown-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:16px auto}
-.cd-box{background:linear-gradient(160deg,#0b3d2e,#06231b);color:#f3dfba;border:2px solid #c99700;border-radius:12px;padding:12px 4px;text-align:center}
+.cd-box{background:linear-gradient(160deg,#0b4a36,#06382a);color:#f3dfba;border:2px solid #c99700;border-radius:12px;padding:12px 4px;text-align:center}
 .cd-box strong{display:block;font-size:clamp(22px,6vw,34px);line-height:1.1;color:#e8b64c}
 .cd-box span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#ead9c2}
 </style>
@@ -20,12 +20,23 @@
 <a class="skip-link" href="#opening">Skip to the invitation</a>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="sky-fallback" aria-hidden="true"></div>
+<div class="temple-scene" aria-hidden="true">
+  <div class="scene-sky"></div>
+  <div class="scene-gopuram"><img src="screenshots/gopuram.png?v=20261224e" alt=""></div>
+  <div class="scene-mandapam"><img src="screenshots/celebrations.png?v=20261224e" alt=""></div>
+  <div class="scene-leaves leaves-left"></div><div class="scene-leaves leaves-right"></div>
+  <div class="scene-garland"></div>
+  <div class="scene-path"></div>
+  <div class="scene-lamp lamp-left">🪔</div><div class="scene-lamp lamp-right">🪔</div>
+  <div class="scene-petals"></div>
+</div>
+
 
 <header class="topbar">
-  <p class="topbar-names" id="topbar-names">Sreejith <span aria-hidden="true">&amp;</span> Nilla</p>
+  <div class="name-card"><span class="lotus" aria-hidden="true">🪷</span><span class="name-card-text"><span class="topbar-names" id="topbar-names">Sreejith &amp; Nilla</span><small>Wedding Journey</small></span></div>
+  <button id="lang-toggle" type="button" aria-pressed="false" title="Tamil / English">தமிழ் <span class="lang-en">EN</span></button>
   <div class="topbar-actions">
-    <button id="lang-toggle" type="button" aria-pressed="false" title="Tamil / English">தமிழ்</button>
-    <button id="share-invite" type="button">Share</button>
+    <button id="share-invite" type="button">⤴ Share</button>
     <button id="edit-details-btn" type="button">✎ Edit Details</button>
     <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
   </div>
@@ -50,16 +61,17 @@
   <!-- 1. Lantern opening -->
   <section id="opening" class="chapter" aria-labelledby="opening-title">
     <div class="card hero">
-      <p class="eyebrow">A Tamil wedding invitation &middot; Vanakkam, welcome</p>
+      <p class="invite-ornament" aria-hidden="true">❦</p><p class="eyebrow invite-eyebrow">The Wedding of</p>
       <h1 id="opening-title">Sreejith <span class="amp">&amp;</span> Nilla</h1>
       <p class="date" id="hero-date">14 January 2032 &middot; 07:30&ndash;09:00 Asia/Kolkata</p>
-      <p class="city" id="hero-city">Chennai, Tamil Nadu</p>
+      <p class="city" id="hero-city">📍 Chennai, Tamil Nadu</p>
       <div class="countdown-boxes" role="timer" aria-label="Countdown to the muhurtham">
         <div class="cd-box"><strong id="cd-days">–</strong><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
         <div class="cd-box"><strong id="cd-hours">–</strong><span data-en="Hours" data-ta="மணி">Hours</span></div>
         <div class="cd-box"><strong id="cd-mins">–</strong><span data-en="Minutes" data-ta="நிமிடங்கள்">Minutes</span></div>
         <div class="cd-box"><strong id="cd-secs">–</strong><span data-en="Seconds" data-ta="வினாடிகள்">Seconds</span></div>
       </div>
+      <p class="begin-row"><a class="button begin-journey" href="#gopuram">Begin the Journey &rarr;</a></p>
       <p class="share-row">
         <button id="copy-link" class="button" type="button" data-en="Copy invite link" data-ta="அழைப்பு இணைப்பை நகலெடு">Copy invite link</button>
         <a id="wa-share" class="button" target="_blank" rel="noopener" href="https://wa.me/?text=Sreejith%20%26%20Nilla%20wedding%20showcase%20%E2%80%94%2014%20January%202032%3A%20https%3A%2F%2Fsreejithsureshkumar7-sketch.github.io%2Fsreejith-nilla-wedding-showcase%2F" data-en="Share on WhatsApp" data-ta="WhatsApp-இல் பகிர்">Share on WhatsApp</a>
@@ -67,9 +79,9 @@
       <p id="share-status" class="note" aria-live="polite" hidden></p>
       <p>Two families, one temple walk. Scroll down and travel with us &mdash; from sky lanterns at dawn, through the gopuram and pillared hall, to a thousand lamps at night.</p>
       <figure>
-        <div class="img-frame frame-lantern"><img src="screenshots/lantern-opening.png?v=20261224d" alt="Paper lanterns lift through clouds above the invitation title." loading="eager"></div>
+        <div class="img-frame frame-lantern"><img src="screenshots/lantern-opening.png?v=20261224e" alt="Paper lanterns lift through clouds above the invitation title." loading="eager"></div>
       </figure>
-      <p><a class="button" href="#gopuram">Begin the journey · தொடங்குங்கள் &darr;</a></p>
+      
       <p class="note">Showcase build: a static demo site. No server, no account, no booking is made here.</p>
     </div>
   </section>
@@ -81,7 +93,7 @@
       <h2 id="gopuram-title">The Gopuram</h2>
       <p>We descend from the clouds towards the painted tower. The gopuram rises in tiers above the temple walls, framed by palms &mdash; the first sight of the wedding morning.</p>
       <figure>
-        <div class="img-frame frame-gopuram"><img src="screenshots/gopuram.png?v=20261224d" alt="The couple's names above a painted gopuram framed by palms." loading="lazy"></div>
+        <div class="img-frame frame-gopuram"><img src="screenshots/gopuram.png?v=20261224e" alt="The couple's names above a painted gopuram framed by palms." loading="lazy"></div>
         <figcaption>The painted gopuram at dawn.</figcaption>
       </figure>
       <p class="tamil">வணக்கம் &mdash; Vanakkam. You are warmly invited.</p>
@@ -113,7 +125,7 @@
         <button id="kolam-tap" class="button" type="button">Trace the kolam</button>
       </div>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/threshold.png?v=20261224d" alt="A white kolam drawn on stone at the temple entrance." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/threshold.png?v=20261224e" alt="A white kolam drawn on stone at the temple entrance." loading="lazy"></div>
       </figure>
       <p>Ring a bell as you enter. Sound only plays if you turn sound on, above.</p>
       <div class="bell-row">
@@ -130,11 +142,11 @@
       <h2 id="hall-title">The Pillar Hall</h2>
       <p>A long granite mandapam: carved piers, relief panels, slanting light and shallow lamp pools. At its end, the palm-leaf invitation opens.</p>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/pillar-hall.png?v=20261224d" alt="Carved columns and slanting light inside the pillared hall." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/pillar-hall.png?v=20261224e" alt="Carved columns and slanting light inside the pillared hall." loading="lazy"></div>
         <figcaption>The pillared hall in daylight.</figcaption>
       </figure>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/palm-leaf-invitation.png?v=20261224d" alt="A lit palm-leaf invitation at the end of the hall." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/palm-leaf-invitation.png?v=20261224e" alt="A lit palm-leaf invitation at the end of the hall." loading="lazy"></div>
         <figcaption>Olai chuvadi &mdash; the palm-leaf invitation.</figcaption>
       </figure>
       <h3>Family scrolls</h3>
@@ -152,7 +164,7 @@
         </article>
       </div>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/family-scrolls.png?v=20261224d" alt="Two maroon family scrolls unfurled beside the hall shrine." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/family-scrolls.png?v=20261224e" alt="Two maroon family scrolls unfurled beside the hall shrine." loading="lazy"></div>
       </figure>
     </div>
   </section>
@@ -169,13 +181,13 @@
         <li><button class="moment-btn" type="button" data-index="2"><strong>The promise</strong><span>Two families, one blessing, one day.</span></button></li>
       </ol>
       <figure>
-        <div class="img-frame frame-crop"><img id="story-img" src="screenshots/our-story.png?v=20261224d" alt="Brass-framed wedding photographs hanging across the courtyard." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img id="story-img" src="screenshots/our-story.png?v=20261224e" alt="Brass-framed wedding photographs hanging across the courtyard." loading="lazy"></div>
         <figcaption id="story-caption">Our story, in the sunlit courtyard.</figcaption>
       </figure>
       <p><button id="open-gallery" class="button" type="button">View photographs</button></p>
       <dialog id="gallery" aria-labelledby="gallery-title">
         <h3 id="gallery-title">Photographs</h3>
-        <div class="img-frame frame-crop"><img id="gallery-img" src="screenshots/our-story.png?v=20261224d" alt="Brass-framed wedding photographs hanging across the courtyard."></div>
+        <div class="img-frame frame-crop"><img id="gallery-img" src="screenshots/our-story.png?v=20261224e" alt="Brass-framed wedding photographs hanging across the courtyard."></div>
         <p id="gallery-caption">Our story, in the sunlit courtyard.</p>
         <div class="dialog-buttons">
           <button id="gallery-prev" class="button" type="button">&larr; Previous</button>
@@ -193,7 +205,7 @@
       <h2 id="muhurtham-title" data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</h2>
       <p>At dusk, the five-wick brass kuthuvilakku stands at the centre of the courtyard. Tap each wick to light it &mdash; each flame reveals one detail of the day.</p>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/muhurtham.png?v=20261224d" alt="A lit kuthuvilakku below five date medallions at dusk." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/muhurtham.png?v=20261224e" alt="A lit kuthuvilakku below five date medallions at dusk." loading="lazy"></div>
       </figure>
       <div class="wicks" role="group" aria-label="Five lamp wicks">
         <button class="wick-btn" type="button" data-wick="0" aria-pressed="false">Wick 1<span class="flame" aria-hidden="true"></span></button>
@@ -227,7 +239,7 @@
       <h2 id="celebrations-title" data-en="The Celebrations" data-ta="கொண்டாட்டங்கள்">The Celebrations</h2>
       <p>Five celebrations, five cards. Tap a card to flip it and see the venue, dress code and silk colours. <span class="note">Schedules and venues below are placeholders.</span></p>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/celebrations.png?v=20261224d" alt="Five photo-led celebration cards in the night courtyard." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/celebrations.png?v=20261224e" alt="Five photo-led celebration cards in the night courtyard." loading="lazy"></div>
       </figure>
       <div class="cards">
         <article class="flip-card"><div class="flip-inner">
@@ -260,7 +272,7 @@
       <p class="eyebrow">Chapter 8 &middot; The Venue</p>
       <h2 id="venue-title" data-en="The Venue" data-ta="திருமண இடம்">The Venue</h2>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/venue.png?v=20261224d" alt="A miniature temple diorama beside the venue directions card." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/venue.png?v=20261224e" alt="A miniature temple diorama beside the venue directions card." loading="lazy"></div>
       </figure>
       <article class="venue-card">
         <h3>Venue <span class="note">&mdash; placeholder</span></h3>
@@ -293,7 +305,7 @@
       <h2 id="feast-title" data-en="The Feast" data-ta="விருந்து">The Feast</h2>
       <p class="note">Sample menu &mdash; placeholder. No menu was supplied, so this is a generic Tamil wedding leaf, in serving order.</p>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/feast.png?v=20261224d" alt="An overhead view of a banana leaf filled with dishes." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/feast.png?v=20261224e" alt="An overhead view of a banana leaf filled with dishes." loading="lazy"></div>
       </figure>
       <div id="leaf" class="leaf" aria-label="Banana leaf">
         <p class="leaf-empty">The leaf is empty. Serve the first dish.</p>
@@ -312,7 +324,7 @@
       <p class="eyebrow">Chapter 10 &middot; Your Reply</p>
       <h2 id="rsvp-title" data-en="Your Reply (RSVP)" data-ta="உங்கள் பதில் (RSVP)">Your Reply (RSVP)</h2>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/rsvp.png?v=20261224d" alt="A lamp-lit RSVP shrine with attendance, guest and meal controls." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/rsvp.png?v=20261224e" alt="A lamp-lit RSVP shrine with attendance, guest and meal controls." loading="lazy"></div>
       </figure>
       <p class="note">This is a showcase demo: your reply is saved only in this browser (localStorage). There is no server, and nothing is sent to the couple.</p>
       <form id="rsvp-form">
@@ -352,7 +364,7 @@
       <p class="eyebrow">Chapter 11 &middot; Shower Your Blessings</p>
       <h2 id="blessings-title" data-en="Shower Your Blessings" data-ta="வாழ்த்துகளை வழங்குங்கள்">Shower Your Blessings</h2>
       <figure>
-        <div class="img-frame frame-crop"><img src="screenshots/blessings.png?v=20261224d" alt="A gold-framed photograph in a shrine above the temple tank." loading="lazy"></div>
+        <div class="img-frame frame-crop"><img src="screenshots/blessings.png?v=20261224e" alt="A gold-framed photograph in a shrine above the temple tank." loading="lazy"></div>
       </figure>
       <p>Tap the tank below to scatter akshathai rice and petals. The count is kept only in this browser.</p>
       <div id="blessing-area" class="blessing-area" role="button" tabindex="0" aria-label="Tap to scatter rice and petals">
@@ -392,7 +404,7 @@
   <p id="footer-line">Sreejith &amp; Nilla &middot; 14 January 2032 &middot; Chennai &middot; Showcase build, not a real invitation yet.</p>
 </footer>
 
-<script type="module" src="app.js?v=20261224d"></script>
+<script type="module" src="app.js?v=20261224e"></script>
 <script>/* fill countdown immediately, independent of app.js cache */
 (function(){function t(){var ms=Math.max(0,(function(){try{var d=JSON.parse(localStorage.getItem('wedding-details-v1')||'null');if(d&&d.date)return new Date(d.date+'T'+(d.time||'07:30')+':00+05:30');}catch(e){}return new Date('2032-01-14T07:30:00+05:30');})().getTime()-Date.now());
 var v=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
@@ -402,13 +414,17 @@ t();setInterval(t,1000);})();
 
 <!-- Travel HUD: prev/next, minimap progress, drag-look hint -->
 <div id="travel-hud" aria-label="Travel controls">
-  <button id="travel-prev" type="button" aria-label="Previous chapter">◀ Prev</button>
+  <div class="hud-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move <span>|</span> drag to look <span>|</span> scroll to travel</div>
+  <div class="hud-now">
+    <button id="travel-prev" type="button" aria-label="Previous chapter">◀</button>
+    <p id="travel-status">Opening</p>
+    <button id="travel-next" type="button" aria-label="Next chapter">▶</button>
+  </div>
   <div id="minimap" aria-label="Journey progress">
+    <p class="minimap-title">✦ Chapter Path</p>
     <div id="minimap-track"><span id="minimap-dot"></span></div>
     <div id="minimap-labels"><span>Opening</span><span>Gopuram</span><span>Hall</span><span>Muhurtham</span><span>Venue</span><span>Feast</span><span>RSVP</span><span>Blessings</span></div>
-    <p id="travel-status">Opening · scroll to travel · drag to look</p>
   </div>
-  <button id="travel-next" type="button" aria-label="Next chapter">Next ▶</button>
 </div>
 
 <!-- Edit Details panel: change anytime, saved in this browser -->

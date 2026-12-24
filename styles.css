@@ -229,3 +229,98 @@ body{padding-bottom:96px}
 .frame-crop img{transform:scale(1.3);transform-origin:50% 56%}
 .frame-lantern img{transform:scale(3.2);transform-origin:16% 92%}
 .frame-gopuram img{transform:scale(3);transform-origin:50% 56%}
+
+/* ===== 2026-12-24e rebuild: match approved image (right panel) ===== */
+/* Temple scene: warm sky, gopuram left, mandapam right, leaves, flower path */
+body{background:#f7d9a8}
+.sky-fallback{background:linear-gradient(180deg,#bfe3f2 0%,#fde9c8 34%,#f7c98b 62%,#8a5a33 100%)}
+#scene{opacity:.35}
+.temple-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.scene-sky{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 18%,rgba(255,244,214,.95),rgba(255,244,214,0) 70%),linear-gradient(180deg,#a8d8ee 0%,#fdeecb 36%,#f9cf92 64%,#c98d54 100%)}
+.scene-gopuram{position:absolute;left:16%;top:6%;width:min(340px,34vw);aspect-ratio:3/4;overflow:hidden;
+ -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.scene-gopuram img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(2.6);transform-origin:50% 42%;border:0;border-radius:0}
+.scene-mandapam{position:absolute;right:0;top:10%;width:min(360px,36vw);aspect-ratio:3/4;overflow:hidden;opacity:.95;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.scene-mandapam img{width:100%;height:100%;object-fit:cover;transform:scale(1.6);transform-origin:70% 50%;border:0;border-radius:0}
+.scene-leaves{position:absolute;top:0;width:22vw;height:70vh;opacity:.9;
+ background:radial-gradient(ellipse 46% 12% at 30% 12%,#1e7a46 60%,transparent 61%),radial-gradient(ellipse 52% 13% at 62% 26%,#166b3a 60%,transparent 61%),radial-gradient(ellipse 44% 11% at 26% 42%,#2a8a50 60%,transparent 61%),radial-gradient(ellipse 50% 12% at 66% 58%,#145c32 60%,transparent 61%)}
+.leaves-left{left:-4vw;transform:rotate(14deg)}
+.leaves-right{right:-4vw;transform:scaleX(-1) rotate(14deg)}
+.scene-garland{position:absolute;top:64px;left:0;right:0;height:26px;opacity:.9;
+ background:radial-gradient(circle 7px at 14px 8px,#f59e0b 96%,transparent),radial-gradient(circle 7px at 42px 16px,#fff7e0 96%,transparent),radial-gradient(circle 7px at 70px 8px,#e11d63 96%,transparent);
+ background-size:84px 26px;background-repeat:repeat-x}
+.scene-path{position:absolute;left:50%;bottom:-4vh;width:min(560px,72vw);height:46vh;transform:translateX(-50%) perspective(420px) rotateX(58deg);transform-origin:bottom;
+ background:repeating-linear-gradient(180deg,#b99b78 0 34px,#a98a66 34px 38px),linear-gradient(90deg,#8a6d4a,#cbb28c 50%,#8a6d4a);
+ border-left:10px solid #7c5c38;border-right:10px solid #7c5c38;opacity:.95}
+.scene-petals{position:absolute;left:0;right:0;bottom:0;height:30vh;
+ background:radial-gradient(circle 5px at 22% 70%,#f472b6 96%,transparent),radial-gradient(circle 5px at 38% 84%,#fbbf24 96%,transparent),radial-gradient(circle 5px at 55% 66%,#fff1f2 96%,transparent),radial-gradient(circle 5px at 68% 88%,#f472b6 96%,transparent),radial-gradient(circle 5px at 80% 72%,#f59e0b 96%,transparent),radial-gradient(circle 4px at 46% 94%,#e11d63 96%,transparent)}
+.scene-lamp{position:absolute;bottom:12vh;font-size:64px;filter:drop-shadow(0 0 18px rgba(255,170,0,.85))}
+.lamp-left{left:9vw}.lamp-right{right:9vw}
+/* HUD top: lotus name card, lang pill, gold edit */
+.topbar{position:fixed;top:0;left:0;right:0;background:transparent;border:0;padding:14px 18px;align-items:flex-start}
+.name-card{display:flex;gap:10px;align-items:center;background:linear-gradient(160deg,#0b4a36,#06382a);border:1px solid #c99700;border-radius:14px;padding:8px 16px 8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.name-card .lotus{font-size:28px}
+.name-card-text{display:flex;flex-direction:column;line-height:1.15}
+.topbar-names{color:#f3dfba;font-family:Georgia,serif;font-size:18px}
+.name-card small{color:#d9c48f;font-size:11px;letter-spacing:.04em}
+#lang-toggle{border-radius:999px;background:rgba(6,56,42,.92);color:#f3dfba;padding:8px 14px}
+#lang-toggle .lang-en{background:#e8b64c;color:#1c1405;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px}
+#share-invite{background:rgba(6,56,42,.92)}
+#edit-details-btn{background:linear-gradient(160deg,#e8b64c,#c99700);color:#1c1405}
+#sound-toggle{background:rgba(6,56,42,.92);color:#f3dfba;border-color:#c99700}
+/* Hanging emerald chapter signs on sides (desktop) */
+@media (min-width:980px){
+ .chapter-nav{position:fixed;top:0;left:0;right:0;bottom:0;z-index:8;background:transparent;border:0;padding:0;overflow:visible;pointer-events:none}
+ .chapter-nav a{pointer-events:auto;position:absolute;width:104px;min-height:64px;flex-direction:column;justify-content:center;text-align:center;
+  background:linear-gradient(165deg,#0b4a36,#06382a);color:#f3dfba;border:1px solid #c99700;border-radius:10px;font-weight:700;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+ .chapter-nav a::before{content:"🪷";display:block;font-size:16px}
+ .chapter-nav a:nth-child(-n+6){left:22px}
+ .chapter-nav a:nth-child(n+7){right:22px}
+ .chapter-nav a:nth-child(1){top:22%}.chapter-nav a:nth-child(2){top:36%}.chapter-nav a:nth-child(3){top:50%}
+ .chapter-nav a:nth-child(4){top:64%}.chapter-nav a:nth-child(5){top:78%}.chapter-nav a:nth-child(6){top:90%}
+ .chapter-nav a:nth-child(7){top:22%}.chapter-nav a:nth-child(8){top:36%}.chapter-nav a:nth-child(9){top:50%}
+ .chapter-nav a:nth-child(10){top:64%}.chapter-nav a:nth-child(11){top:78%}.chapter-nav a:nth-child(12){top:90%}
+ .chapter-nav a.active{color:#1c1405;background:linear-gradient(160deg,#e8b64c,#c99700)}
+}
+@media (max-width:979px){
+ .chapter-nav{position:sticky;top:76px;background:rgba(6,56,42,.94)}
+ .scene-gopuram{left:2%;width:52vw}.scene-mandapam{width:52vw}.scene-lamp{font-size:40px}
+ .name-card small{display:none}
+}
+/* Center IVORY invitation card */
+.chapter{padding-top:110px}
+.card.hero{background:linear-gradient(170deg,#fffdf4,#fdf3da);color:#274035;border:2px solid #c99700;outline:1px solid #e3c878;outline-offset:-9px;
+ border-radius:18px;max-width:560px;padding:36px 34px 28px;box-shadow:0 30px 70px rgba(60,35,5,.45);text-align:center}
+.invite-ornament{color:#b8860b;font-size:26px;margin:0}
+.invite-eyebrow{color:#5b4a2a;text-transform:none;letter-spacing:.02em;font-family:Georgia,serif;font-size:17px;font-weight:400}
+.card.hero h1{font-family:'Brush Script MT','Segoe Script',Georgia,serif;font-style:italic;font-weight:600;color:#0b4a36;font-size:clamp(48px,9vw,72px);line-height:1.05}
+.card.hero h1 .amp{color:#b8860b;font-size:.62em}
+.card.hero .date{color:#274035;font-family:Georgia,serif;font-size:19px}
+.card.hero .city{color:#5b4a2a}
+.card.hero .countdown-boxes{max-width:440px}
+.card.hero .cd-box{background:linear-gradient(160deg,#0b4a36,#06382a);border-color:#c99700}
+.card.hero .cd-box strong{color:#f3dfba}
+.card.hero .cd-box span{color:#e8b64c}
+.begin-journey{background:linear-gradient(160deg,#e8b64c,#c99700);color:#1c1405;border-color:#b8860b;border-radius:999px;padding:12px 34px;font-size:17px}
+.card.hero .share-row .button{background:transparent;color:#0b4a36;border-color:#0b4a36;border-radius:999px;min-height:40px}
+.card.hero p{color:#3d5546}
+.card.hero .note{background:#fdf3da;border-color:#e3c878;color:#5b4a2a;text-align:left}
+.card.hero figure{display:none}
+/* Bottom HUD like image: hint left, Now center, minimap right; no overlap */
+#travel-hud{left:14px;right:14px;transform:none;bottom:12px;max-width:none;background:transparent;border:0;padding:0;
+ display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+#travel-hud>*{pointer-events:auto}
+.hud-hint{background:rgba(20,26,22,.88);color:#f3dfba;border:1px solid rgba(201,151,0,.7);border-radius:999px;padding:10px 16px;font-size:13px}
+.hud-hint kbd{background:#fdf6e0;color:#1c1405;border-radius:4px;padding:1px 6px;margin-right:2px;font-family:inherit;font-weight:700}
+.hud-hint span{opacity:.5;margin:0 6px}
+.hud-now{display:flex;align-items:center;gap:8px;background:rgba(20,26,22,.88);border:1px solid rgba(201,151,0,.7);border-radius:999px;padding:6px 10px}
+#travel-status{margin:0;font-size:13px;color:#f3dfba;white-space:nowrap}
+#travel-status::before{content:"📍 Now: Flower Path — towards "}
+#travel-hud .hud-now button{min-height:36px;min-width:40px;border-radius:999px;padding:4px 10px}
+#minimap{background:linear-gradient(165deg,rgba(8,61,44,.96),rgba(4,35,26,.96));border:1px solid #c99700;border-radius:16px;padding:12px 16px;min-width:min(300px,44vw);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.minimap-title{margin:0 0 8px;color:#e8b64c;font-weight:700;font-size:13px}
+#minimap-track{height:8px;background:repeating-linear-gradient(90deg,#e8b64c 0 6px,transparent 6px 12px);opacity:.9}
+body{padding-bottom:130px}
+@media (max-width:900px){.hud-hint{display:none}#travel-status::before{content:"📍 Now: "}#minimap{min-width:44vw}}
+@media (max-width:560px){#minimap-labels{display:none}.hud-now{order:2}#minimap{order:3;min-width:38vw}}
