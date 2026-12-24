@@ -489,6 +489,7 @@
     function cone(p, r, h, c, x, y, z, e, ei) { return add(p, new THREE.Mesh(new THREE.ConeGeometry(r, h, 12), mat(c, e, ei)), x, y, z); }
     var world = new THREE.Group(); scene.add(world);
     var anim = { flames: [], lanterns: [], petals: null, garlands: [] };
+    function roundTex(color){var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');var g=x.createRadialGradient(32,32,2,32,32,30);g.addColorStop(0,color);g.addColorStop(0.55,color.replace('1)','0.45)'));g.addColorStop(1,color.replace('1)','0)'));x.fillStyle=g;x.beginPath();x.arc(32,32,30,0,6.29);x.fill();return new THREE.CanvasTexture(c);}
 
     /* Sky dome: warm gradient */
     var skyGeo = new THREE.SphereGeometry(260, 24, 14);
@@ -571,8 +572,8 @@
       cyl(g, 0.95, 0.45, 0.55, 0xd4af37, 0, 2.3, 0, 16);
       var flame = cone(g, 0.3, 0.95, 0xffa726, 0, 3.05, 0, 0xff6a00, 2.4); flame.castShadow = false;
       anim.flames.push(flame);
-      var glow = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffc266, transparent: true, opacity: 0.4, depthWrite: false }));
-      glow.scale.setScalar(2.6); glow.position.y = 3.05; g.add(glow);
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: roundTex('rgba(255,194,102,1)'), color: 0xffc266, transparent: true, opacity: 0.35, depthWrite: false }));
+      glow.scale.setScalar(1.9); glow.position.y = 3.05; g.add(glow);
       return g;
     }
     for (var lz = 12; lz >= -118; lz -= 13) { brassLamp(world, -6.4, lz, 0.95); brassLamp(world, 6.4, lz - 6.5, 0.95); }
@@ -614,7 +615,7 @@
     }
 
     /* ===== Gopuram: tiered colourful tower + entrance arch (z=-24) ===== */
-    var gopuram = new THREE.Group(); gopuram.position.set(-9, 0, -30); world.add(gopuram);
+    var gopuram = new THREE.Group(); gopuram.position.set(-12.5, 0, -34); gopuram.scale.set(1.18, 1.38, 1.18); world.add(gopuram);
     box(gopuram, 15, 2.4, 10, 0x9a8a6a, 0, 1.2, 0);
     box(gopuram, 5.4, 5.6, 1.2, 0x3a2418, 0, 2.8, 4.6);               /* dark doorway */
     box(gopuram, 6.6, 0.8, 1.5, 0xd4af37, 0, 5.9, 4.6, 0xffb300, 0.3);
@@ -622,7 +623,7 @@
     var tw = 13.5;
     for (var t = 0; t < 7; t++) {
       var ty = 3.6 + t * 2.15, td = 8.6 - t * 0.75;
-      box(gopuram, tw, 1.9, td, tierColors[t], 0, ty, 0);
+      box(gopuram, tw, 1.9, td, tierColors[t], 0, ty, 0, tierColors[t], 0.22);
       box(gopuram, tw + 0.55, 0.34, td + 0.55, 0xffd54f, 0, ty + 1.05, 0, 0xffb300, 0.25);
       /* statue row on each tier front */
       var nStat = Math.max(3, 9 - t);
@@ -779,7 +780,7 @@
         pPos[pp3 * 3 + 2] = 14 - Math.random() * 145;
       }
       pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      anim.petals = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffb7c9, size: 0.32, transparent: true, opacity: 0.9 }));
+      anim.petals = new THREE.Points(pGeo, new THREE.PointsMaterial({ map: roundTex('rgba(255,183,201,1)'), color: 0xffb7c9, size: 0.2, transparent: true, opacity: 0.85, depthWrite: false }));
       scene.add(anim.petals);
     }
     var starGeo = new THREE.BufferGeometry();
@@ -790,14 +791,14 @@
       starPos[s2 * 3 + 2] = -40 - Math.random() * 140;
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.4, transparent: true, opacity: 0 }));
+    var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ map: roundTex('rgba(255,255,255,1)'), color: 0xffffff, size: 0.28, transparent: true, opacity: 0, depthWrite: false }));
     scene.add(stars);
     sign('Opening', -8.8, 6, 0.4);
 
     /* Camera travel path: one pose per chapter section */
     var path = [
-      { p: [0, 4.6, 20], l: [-3, 7, -26] },      /* opening: gopuram vista */
-      { p: [1.5, 4.2, -4], l: [-6, 9, -30] },    /* gopuram */
+      { p: [3.2, 5.2, 23], l: [-7, 10, -34] },      /* opening: gopuram vista */
+      { p: [5.5, 5.5, -6], l: [-11, 13, -34] },    /* gopuram */
       { p: [0, 3.2, -13], l: [0, 5, -30] },      /* threshold / arch */
       { p: [0, 3.6, -34], l: [0, 4, -52] },      /* hall */
       { p: [3, 3.8, -50], l: [0, 4.5, -68] },    /* story -> mandapam */
@@ -962,24 +963,27 @@
   function currentChapter(){var mid=window.scrollY+window.innerHeight/2,idx=0;
     chapters.forEach(function(s,i){if(s.offsetTop<=mid)idx=i;});return idx;}
   function goChapter(i){i=Math.max(0,Math.min(chapters.length-1,i));
-    chapters[i].scrollIntoView({behavior:reducedMotion?'auto':'smooth'});}
+    updateHud(i);
+    chapters[i].scrollIntoView({behavior:reducedMotion?'auto':'smooth'});
+    setTimeout(function(){updateHud(i);},60);}
   var prevBtn=document.getElementById('travel-prev'),nextBtn=document.getElementById('travel-next');
   if(prevBtn)prevBtn.addEventListener('click',function(){goChapter(currentChapter()-1);});
   if(nextBtn)nextBtn.addEventListener('click',function(){goChapter(currentChapter()+1);});
   var dot=document.getElementById('minimap-dot'),status=document.getElementById('travel-status');
   var mainStops=['opening','gopuram','hall','muhurtham','venue','feast','rsvp','blessings'];
-  function updateHud(){
+  function updateHud(forceIdx){
     var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
     var p=Math.max(0,Math.min(1,window.scrollY/max));
     if(dot)dot.style.left=(p*100)+'%';
-    var idx=currentChapter(),id=chapters[idx]?chapters[idx].id:'';
+    var idx=(typeof forceIdx==='number')?forceIdx:currentChapter(),id=chapters[idx]?chapters[idx].id:'';
     var label=id?id.charAt(0).toUpperCase()+id.slice(1):'';
     if(status)status.textContent=label+' · scroll to travel · drag to look';
     $$('#minimap-labels span').forEach(function(s,i){s.classList.toggle('here',mainStops[i]===id);});
     if(prevBtn)prevBtn.disabled=idx===0;
     if(nextBtn)nextBtn.disabled=idx===chapters.length-1;
   }
-  window.addEventListener('scroll',updateHud,{passive:true});
+  $$('.chapter-nav a').forEach(function(a){a.addEventListener('click',function(){var t=document.querySelector(a.getAttribute('href'));if(t)updateHud(Array.prototype.indexOf.call(chapters,t));});});
+  window.addEventListener('scroll',function(){updateHud();},{passive:true});
   window.addEventListener('resize',updateHud);updateHud();
   window.__lookYaw=0;window.__lookPitch=0;
   var dragging=false,lastX=0,lastY=0;
