@@ -222,3 +222,10 @@ body{padding-bottom:96px}
 .edit-card input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--ink);font:inherit}
 .edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 @media (max-width:560px){#minimap-labels{display:none}#minimap{min-width:38vw}.topbar-names{font-size:14px}}
+
+/* Crop baked placeholder text/badges out of chapter artwork */
+.img-frame{overflow:hidden;border-radius:var(--radius-card);border:1px solid var(--border);aspect-ratio:16/8}
+.img-frame img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+.frame-crop img{transform:scale(1.3);transform-origin:50% 56%}
+.frame-lantern img{transform:scale(3.2);transform-origin:16% 92%}
+.frame-gopuram img{transform:scale(3);transform-origin:50% 56%}
