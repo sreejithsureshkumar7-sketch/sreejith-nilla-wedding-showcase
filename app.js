@@ -1,6 +1,6 @@
 /* Sreejith & Nilla — static 3D wedding invitation.
    No build step, no backend. Three.js is loaded dynamically from a CDN;
-   if it fails, the page still works and the CSS sky gradient shows. */
+   if it fails, the page still works on the flat page background. */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -285,17 +285,16 @@
     blessingLamps.innerHTML = '';
     blessings.forEach(function (b) {
       var s = document.createElement('span');
-      s.className = 'blessing-lamp'; s.textContent = '🪔 ' + b;
+      s.className = 'blessing-lamp'; s.textContent = b;
       blessingLamps.appendChild(s);
     });
   }
   function scatter(x, y) {
     if (!blessingArea) return;
-    var marks = ['🌾', '🌸', '🌼', '✿'];
     for (var i = 0; i < 6; i++) {
       var s = document.createElement('span');
       s.className = 'scatter';
-      s.textContent = marks[i % marks.length];
+      s.setAttribute('aria-hidden', 'true');
       s.style.left = Math.max(0, Math.min(92, x + (Math.random() * 16 - 8))) + '%';
       s.style.top = Math.max(0, Math.min(80, y + (Math.random() * 10 - 5))) + '%';
       blessingArea.appendChild(s);
@@ -596,7 +595,7 @@
     if (rr) rr.addEventListener('click', function () { window.__venueRotation += 0.6; });
     requestAnimationFrame(render);
   }).catch(function () {
-    // CDN / WebGL unavailable: leave the CSS sky gradient as the backdrop.
+    // CDN / WebGL unavailable: leave the flat page background as the backdrop.
     if (canvas) canvas.style.display = 'none';
   });
 })();
